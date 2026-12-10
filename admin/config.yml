@@ -4,7 +4,7 @@
 
 backend:
   name: github
-  repo: OWNER/REPO            # e.g. sevengrill/website  (change after the repo is transferred)
+  repo: DIYSEOsupport/Red7    # test repo for now; change to the owner's repo after the transfer, e.g. sevengrill/website
   branch: main
   base_url: https://api.netlify.com   # sign-in handled by Netlify (GitHub OAuth app installed in Netlify)
   commit_messages:

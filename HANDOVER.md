@@ -1,9 +1,9 @@
 # Seven Grill Sports Bar: Website Handover
 
 **Date:** December 5, 2026
-**Repository:** https://github.com/DIYSEOsupport/7
+**Repository:** https://github.com/DIYSEOsupport/Red7 (renamed from `DIYSEOsupport/7`)
 **Working branch:** `website-update-dec-2026`. All work is here, one commit per change, so any change can be undone with `git revert <hash>`.
-**Live branch:** `main`. It hasn't changed and is still the October 27 site (`03b02e7`). Nothing on the working branch is live yet. No pull request has been opened, and nothing will be merged until the owner asks.
+**Live branch:** `main`. It hasn't changed and is still the October 27 site (`03b02e7`). Nothing on the working branch is live yet. A pull request from this branch to `main` is open (it replaces the older PR #1, whose changes are all included here). Nothing will be merged until the owner asks.
 
 ---
 
@@ -138,9 +138,9 @@
 
 ## 5. Before go-live (to do)
 
-1. **Repo transfer.** Set `repo:` in `admin/config.yml` (currently `OWNER/REPO`) to the owner's repo.
+1. **Repo transfer.** Set `repo:` in `admin/config.yml` (currently the test repo `DIYSEOsupport/Red7`) to the owner's repo.
 2. **Sign-in setup.** Create the GitHub OAuth app (callback `https://api.netlify.com/auth/done`) and install it in Netlify (Access & security → OAuth). Then add managers as GitHub collaborators.
-3. **Domain.** Replace the `diyseosupport.github.io/7` links once the domain is bought.
+3. **Domain.** Replace the `diyseosupport.github.io/Red7` links once the domain is bought.
 4. **Merge** the working branch into `main`, only when the owner says so.
 5. **Real photos.** Swap each placeholder for its photo from `images/`. Save credits: don't process or optimize these images until they're placed.
 6. **Test the live ESPN feed** (schedule and ticker scores) on the live site.

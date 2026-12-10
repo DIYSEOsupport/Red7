@@ -119,7 +119,7 @@ This lets you and your managers sign in at `/admin` with a GitHub account. Your 
 
 **C. Point the editor at your project**
 
-Your web person changes one line in `admin/config.yml`, `repo: OWNER/REPO`, to your GitHub username and project name (for example `sevengrill/website`). This only needs doing once, after the transfer in Step 1.
+Your web person changes one line in `admin/config.yml`, `repo: DIYSEOsupport/Red7`, to your GitHub username and project name (for example `sevengrill/website`). This only needs doing once, after the transfer in Step 1.
 
 **D. Add your managers**
 
@@ -396,10 +396,10 @@ Also add your website address to your **Facebook page**.
 
 ## 11. After your domain is live: final touches
 
-A few links still point to the old test address (**diyseosupport.github.io/7**). Your web person will update them, or you can:
+A few links still point to the old test address (**diyseosupport.github.io/Red7**). Your web person will update them, or you can:
 
 1. In GitHub, open each of these files: `index.html`, `schedule.html`, `server_cheat_sheet.html`.
-2. Search for `diyseosupport.github.io/7` and replace each one with your domain, for example `Seven.com`.
+2. Search for `diyseosupport.github.io/Red7` and replace each one with your domain, for example `Seven.com`.
 3. Re-save both PDFs (section 5, "Updating the PDFs") so their links use the new address.
 4. Ask your web person to turn off the old test site.
 
