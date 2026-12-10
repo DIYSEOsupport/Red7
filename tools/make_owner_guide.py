@@ -43,7 +43,7 @@ def slogan_svg(h):
             f'<text {t} x="0" y="29" fill="#446386">No tech skills.</text>'
             f'<text {t} x="0" y="45" fill="#1c2d3d">No problem.</text></svg>')
 html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<title>Seven Grill Sports Bar: Website Owner's Guide</title>
+<title>Seven GRILL Sports Bar: Website Owner's Guide</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
 /* Website colors: charcoal, red, bronze, cream (light theme of the site) */
@@ -133,7 +133,7 @@ blockquote strong:first-child {{ font-family: var(--util); text-transform: upper
 
 <section class="cover">
   <img class="mark" src="{asset('logo-mark.png')}" alt="">
-  <img class="word" src="{asset('wordmark.webp')}" alt="Seven Grill Sports Bar">
+  <img class="word" src="{asset('wordmark.webp')}" alt="Seven GRILL Sports Bar">
   <div class="mid"><h1>{title.lstrip('# ').strip()}</h1></div>
   <div class="by">
     <div class="row"><img src="{asset('diyseo-logo-wide.png')}" alt="DIYSEO">{slogan_svg(52)}</div>
@@ -141,7 +141,7 @@ blockquote strong:first-child {{ font-family: var(--util); text-transform: upper
   </div>
 </section>
 
-<div class="runhead"><img src="{asset('logo-mark.png')}" alt=""><img src="{asset('wordmark.webp')}" alt="Seven Grill Sports Bar"><span>Owner's Guide</span></div>
+<div class="runhead"><img src="{asset('logo-mark.png')}" alt=""><img src="{asset('wordmark.webp')}" alt="Seven GRILL Sports Bar"><span>Owner's Guide</span></div>
 <div class="intro">{intro}</div>
 {rest}
 </body></html>"""
@@ -200,14 +200,14 @@ web = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Seven Grill Sports Bar: Website Owner's Guide</title>
+<title>Seven GRILL Sports Bar: Website Owner's Guide</title>
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700&family=Inter:wght@600;800&display=swap">
 <style>{web_css}</style></head><body>
 <!-- Built by tools/make_owner_guide.py from OWNER_GUIDE.md. Edit the guide there, then rerun the script. -->
 <header class="cover">
   <img class="mark" src="assets/logo-mark-flicker.gif" alt="">
-  <img class="word" src="assets/wordmark.webp" alt="Seven Grill Sports Bar">
+  <img class="word" src="assets/wordmark.webp" alt="Seven GRILL Sports Bar">
   <div class="mid"><h1>{title.lstrip('# ').strip()}</h1></div>
   <div class="by">
     <div class="row"><img src="assets/diyseo-logo-small.gif" alt="DIYSEO">{slogan_svg(72)}</div>
@@ -288,7 +288,7 @@ w.append(str(tmp_cover), pages=(0, 1))
 w.append(str(tmp_main))
 w.set_page_label(0, 0, prefix="Cover")
 w.set_page_label(1, len(w.pages) - 1, style="/D", start=1)
-w.add_metadata({"/Title": "Seven Grill Sports Bar: Website Owner's Guide"})
+w.add_metadata({"/Title": "Seven GRILL Sports Bar: Website Owner's Guide"})
 with open(out_pdf, "wb") as f:
     w.write(f)
 for t in (out_html, out_cover, tmp_cover, tmp_main):

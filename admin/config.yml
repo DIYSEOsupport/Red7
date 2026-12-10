@@ -1,4 +1,4 @@
-# Seven Grill website editor (Sveltia CMS, Decap-compatible).
+# Seven GRILL Sports Bar website editor (Sveltia CMS, Decap-compatible).
 # Managers sign in at /admin and edit the files in content/. Each save publishes the site.
 # SETUP (one time, see OWNER_GUIDE.md "Manager login"): set backend.repo to the owner's GitHub repo.
 
@@ -485,7 +485,7 @@ collections:
           - { label: "City", name: city, widget: string, pattern: ['^[A-Za-z .''-]{2,40}$', "Letters only, e.g. Port Charlotte."] }
           - { label: "State", name: state, widget: string, pattern: ['^[A-Z]{2}$', "Two capital letters, e.g. FL."] }
           - { label: "ZIP code", name: zip, widget: string, pattern: ['^[0-9]{5}$', "Five digits, e.g. 33948."] }
-          - { label: "Phone", name: phone, widget: string, pattern: ['^[0-9]{3}-[0-9]{3}-[0-9]{4}$', "Use this format: 941-979-8657"], hint: "Tap-to-call buttons update too." }
+          - { label: "Phone", name: phone, widget: string, pattern: ['^[0-9]{3}-[0-9]{3}-[0-9]{4}$', "Use this format: 941.979.8657"], hint: "Tap-to-call buttons update too." }
           - { label: "Facebook page link", name: facebook, widget: string, pattern: ['^https://(www\.)?facebook\.com/.+', "Paste the full link, starting with https://www.facebook.com/"] }
 
   - name: wording

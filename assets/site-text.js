@@ -8,8 +8,8 @@
   var root=document.documentElement;
   var PAGE=root.getAttribute("data-page")||"home";
   // The business info written into the pages. Anything changed at /admin replaces these everywhere.
-  var NAP0={name:"Seven Grill Sports Bar",street:"1100 El Jobean Rd",unit:"Unit 128",city:"Port Charlotte",state:"FL",zip:"33948",
-    phone:"941-979-8657",facebook:"https://www.facebook.com/profile.php?id=61585700823777"};
+  var NAP0={name:"Seven GRILL Sports Bar",street:"1100 El Jobean Rd",unit:"Unit 128",city:"Port Charlotte",state:"FL",zip:"33948",
+    phone:"941.979.8657",facebook:"https://www.facebook.com/profile.php?id=61585700823777"};
   var ATTRS=["alt","aria-label","title","placeholder"];
   var SKIP="script,style,noscript,svg,template,[data-notext]";
 
