@@ -1,5 +1,5 @@
 # Seven Grill website editor (Sveltia CMS, Decap-compatible).
-# Managers sign in at /admin and edit the files in content/. Each save publishes the site.
+# Managers sign in to the editor and edit the files in content/. Each save publishes the site.
 # SETUP (one time, see OWNER_GUIDE.md "Manager login"): set backend.repo to the owner's GitHub repo.
 
 backend:

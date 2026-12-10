@@ -1,0 +1,4 @@
+# GitHub Pages settings.
+# The manager editor lives in editor/ and is kept OFF the public site.
+exclude:
+  - editor
