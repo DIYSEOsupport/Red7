@@ -1,6 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" data-page="home">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html.st-wait body{visibility:hidden}</style><script>document.documentElement.classList.add("st-wait");setTimeout(function(){document.documentElement.classList.remove("st-wait")},1500)</script>
 <title>Seven Grill Sports Bar</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="Seven Grill Sports Bar">
+<meta property="og:image" content="https://diyseosupport.github.io/Red7/assets/logo-full.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
@@ -53,7 +61,7 @@ body,header.site,section.alt,.special,.cal,.agenda,.tab,.chip{transition:backgro
 .brand svg{color:var(--fg)}
 html{scroll-padding-top:120px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:3px}
@@ -86,13 +94,21 @@ p{margin:0}
 
 /* Header */
 header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:16px;min-height:68px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 16px;min-height:68px;padding-block:8px 4px}
+.bar>.brand{grid-column:2;grid-row:1;margin:0}
+.bar-actions{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:16px}
+.brand-mark{height:104px;width:104px;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.brand-word{height:124px;width:auto;max-width:100%;min-width:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+header.site .brand{min-width:0;gap:20px}
+nav.links{grid-column:1/-1;justify-content:center;padding-left:124px;border-top:1px solid var(--line);padding-top:4px}
+@media (max-width:860px){.brand-mark{height:56px;width:56px}.brand-word{height:64px}header.site .brand{gap:8px}.bar{grid-template-columns:minmax(0,1fr) auto}.bar>.brand{grid-column:1;justify-self:start}.bar-actions{grid-column:2;gap:10px}}
+@media (max-width:400px){.brand-mark{height:48px;width:48px}.brand-word{height:54px}}
 .brand{display:flex;align-items:center;gap:16px;text-decoration:none;margin-right:auto}
-.brand svg{width:58px;height:58px;flex:none}
-.brand-name{font-family:var(--display);font-weight:900;font-size:1.45rem;line-height:.9;text-transform:uppercase}
-.brand-name{background:linear-gradient(180deg,#F0D2A2 0%,#C99A66 45%,#8A5E36 58%,#D2A674 100%);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.06em}
+.brand-logo{height:64px;width:auto;flex:none;display:block;border-radius:4px}.foot-logo{height:96px}.paper-brand .brand-logo{height:80px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.brand-name{font-family:"Bevan",Georgia,serif;font-weight:400;font-size:1.45rem;line-height:1;text-transform:uppercase;display:inline-block;text-align:center;transform:scaleX(.74);transform-origin:left center;filter:drop-shadow(0 1px 0 #2B210E) drop-shadow(0 3px 4px rgba(0,0,0,.85))}
+.brand-name{background:linear-gradient(180deg,#E3C88C 0%,#D6B87A 30%,#9C8049 52%,#8F7542 70%,#574522 100%);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.02em}
 [data-sg="light"] .brand-name{background-image:linear-gradient(180deg,#A8794A 0%,#7A5030 50%,#5C3A1F 58%,#8E6238 100%)}
-.brand-name small{display:block;font-family:var(--util);font-weight:600;font-size:.7rem;letter-spacing:.42em;margin-top:5px}
+.brand-name small{display:block;font:inherit;font-size:.65em;letter-spacing:.12em;margin-top:.15em}
 nav.links{display:flex;gap:4px}
 nav.links a{font-family:var(--util);text-transform:uppercase;letter-spacing:.08em;font-weight:600;text-decoration:none;padding:.5em .75em;border-radius:var(--r);color:var(--muted)}
 nav.links a:hover{color:var(--fg);background:var(--bg-3)}
@@ -181,6 +197,10 @@ section.alt{background:var(--bg-2)}
 /* Specials */
 .special{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,4vw,36px)}
 .special>*{min-width:0}
+.special.football{margin-top:18px}
+.special.has-ph{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.special .ph span,#cal-ph span{text-transform:none;letter-spacing:.02em}
+@media (max-width:700px){.special.has-ph{grid-template-columns:1fr}}
 .special h3{font-size:clamp(2rem,5vw,2.8rem)}
 .special .price{font-family:var(--display);font-weight:900;color:var(--red);font-size:1.4em}
 .special p{color:var(--muted);margin-top:12px;max-width:60ch}
@@ -205,14 +225,14 @@ section.alt{background:var(--bg-2)}
 .item p{color:var(--muted);font-size:.95rem;margin-top:2px}
 .item .add{font-family:var(--util);font-size:.85rem;letter-spacing:.04em;color:var(--fg);margin-top:4px;text-transform:uppercase}
 @media (max-width:760px){.items{grid-template-columns:1fr}}
-.fav-mark{width:1.15em;height:1.15em;margin-left:.35em;vertical-align:-.2em;color:var(--fg);flex:none}
+.fav-mark{width:1.42em;height:1.15em;margin-left:.35em;vertical-align:-.2em;color:var(--fg);flex:none}
 .fav-item{position:relative;background:color-mix(in srgb,var(--bronze) 14%,transparent);border-left:3px solid var(--bronze);padding-left:12px;padding-right:12px;border-radius:4px}
 .fav-item{margin-block:14px}
 .fav-item h4{color:var(--fg)}
 .chip.fav-chip{border-color:var(--bronze)!important;color:var(--fg);background:color-mix(in srgb,var(--bronze) 16%,transparent)}
-.chip .fav-mark{width:1.1em;height:1.1em;margin-left:.3em}
+.chip .fav-mark{width:1.36em;height:1.1em;margin-left:.3em}
 .fav-key{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.95rem;margin-bottom:14px}
-.fav-key .fav-mark{margin-left:0;width:1.6em;height:1.6em}
+.fav-key .fav-mark{margin-left:0;width:1.98em;height:1.6em}
 .fav-key b{color:var(--fg)}
 .menu-layout{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:start}
 .menu-layout>*{min-width:0}
@@ -231,6 +251,8 @@ section.alt{background:var(--bg-2)}
 .paper-top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;background:var(--bg);border-bottom:3px double var(--bronze)}
 .paper-brand{display:flex;align-items:center;gap:14px;min-width:0}
 .paper-brand svg{width:56px;height:56px;flex:none}
+.paper-mark{height:76px;width:76px;flex:none}.paper-word{height:84px;width:auto;flex:none}
+@media (max-width:600px){.paper-mark{height:52px;width:52px}.paper-word{height:58px}.paper-brand{flex-wrap:wrap}}
 .paper-brand .brand-name{background-image:linear-gradient(180deg,#A8794A 0%,#7A5030 50%,#5C3A1F 58%,#8E6238 100%);font-size:clamp(1.5rem,4vw,2rem)}
 .paper-brand address a{color:inherit;text-decoration:underline;text-decoration-color:var(--bronze);text-underline-offset:2px}
 .paper-brand address{font-style:normal;font-family:var(--util);font-weight:600;letter-spacing:.04em;color:var(--muted);font-size:.9rem;margin-top:6px}
@@ -239,6 +261,9 @@ section.alt{background:var(--bg-2)}
 .paper-sheet .fav-item:hover{background:color-mix(in srgb,var(--bronze) 14%,transparent);padding-left:12px;padding-right:12px}
 .paper-sheet .wing-style .ph{display:none}
 .paper-sheet .wing-style{padding:6px}
+.paper-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.paper-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:24px;padding:14px 0 6px;border-top:3px double var(--bronze);font-family:var(--util);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.paper-links a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
 .full-cat{margin-top:28px;scroll-margin-top:120px}
 .full-cat h3{font-size:clamp(1.8rem,4vw,2.4rem);border-bottom:3px solid var(--red);padding-bottom:6px;margin-bottom:12px}
 @media print{
@@ -256,7 +281,12 @@ section.alt{background:var(--bg-2)}
   html.paper-on .paper{position:static;overflow:visible;background:none;padding:0}
   html.paper-on .paper-sheet{margin:0;max-width:none;padding:0}
   html.paper-on .paper-top{position:static}
-  html.paper-on #paper-close{display:none}
+  html.paper-on .paper-actions{display:none}
+  :root,html{background:#fff!important;color-scheme:light!important}
+  html.paper-on .paper-sheet .full-cat{break-inside:auto}
+  html.paper-on .paper-sheet .full-cat h3{break-after:avoid}
+  html.paper-on .paper-sheet .side-card,html.paper-on .paper-sheet .wing-styles,html.paper-on .paper-sheet .beer>*{break-inside:avoid}
+  html.paper-on .paper-links{break-inside:avoid}
 }
 .group-label{font-family:var(--util);text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:.85rem;color:var(--muted);margin:22px 0 10px}
 .flavors{display:flex;flex-wrap:wrap;gap:8px}
@@ -291,12 +321,24 @@ section.alt{background:var(--bg-2)}
 .cal-top h3{font-size:1.8rem}
 .icon-btn{width:40px;height:40px;border-radius:var(--r);border:1px solid var(--line);background:var(--bg-2);color:var(--fg);cursor:pointer;font-size:1.2rem;display:inline-flex;align-items:center;justify-content:center}
 .icon-btn:hover{border-color:var(--muted)}
+.filters[hidden]{display:none}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .filter{font-family:var(--util);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.9rem;padding:.45em .9em;border-radius:99px;border:1px solid var(--line);background:var(--bg-2);color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:.5em}
 .filter[aria-pressed="true"]{color:var(--fg);border-color:var(--fg)}
 .filter i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.t-sports{background:var(--red)}
-.t-deal{background:var(--fg)}
+/* Calendar colors: Specials in brand red, each league its own color */
+.t-deal{background:var(--red)}
+.t-nfl{background:#3D7FE0}
+.t-nba{background:#F28C28}
+.t-mlb{background:#2FB36B}
+.lg.t-nfl,.lg.t-nba,.lg.t-mlb{background:none}
+.ev .lg.t-nfl{color:#3D7FE0}.ev .lg.t-nba{color:#F28C28}.ev .lg.t-mlb{color:#2FB36B}
+.cal-mode{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.cal-mode button{font-family:var(--util);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.95rem;padding:.55em 1.1em;border:0;background:var(--bg);color:var(--muted);cursor:pointer}
+.cal-mode button+button{border-left:1px solid var(--line)}
+.cal-mode button[aria-pressed="true"]{background:var(--bronze);color:var(--on-bronze)}
+.ev .lg{display:inline-block;font-family:var(--util);font-weight:700;font-size:.75rem;letter-spacing:.1em;color:var(--red);margin-right:6px}
+.agenda .evs{max-height:420px;overflow-y:auto}
 .grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .dow{font-family:var(--util);text-transform:uppercase;letter-spacing:.02em;font-size:clamp(.85rem,2.6vw,1.05rem);color:var(--fg);text-align:center;padding:4px 0;font-weight:600}
 .day{aspect-ratio:1/1;max-width:100%;border-radius:var(--r);border:1px solid transparent;background:var(--bg-2);color:var(--fg);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:var(--util);font-weight:600;font-size:1rem;padding:0}
@@ -304,7 +346,7 @@ section.alt{background:var(--bg-2)}
 .day.out{background:transparent;color:var(--line);cursor:default}
 .day.today{border-color:var(--bronze)}
 .day[aria-pressed="true"]{background:var(--bronze);color:var(--on-bronze)}
-.day[aria-pressed="true"] .t-sports{background:var(--on-bronze)}
+.day[aria-pressed="true"] .dots i{box-shadow:0 0 0 1.5px var(--on-bronze)}
 .dots{display:flex;gap:3px;height:6px}
 .dots i{width:6px;height:6px;border-radius:50%}
 .cal-side{display:flex;flex-direction:column;gap:16px}
@@ -334,6 +376,9 @@ section.alt{background:var(--bg-2)}
 .ph-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
 .ph{aspect-ratio:4/3;max-width:100%;border-radius:10px;border:1px dashed var(--line);background:repeating-linear-gradient(135deg,var(--bg-2) 0 14px,var(--bg-3) 14px 28px);display:flex;align-items:flex-end;padding:14px;min-width:0}
 .hero-ph{aspect-ratio:4/3;width:100%}
+.ph.has-img{padding:0;border-style:solid;background:var(--bg-2);overflow:hidden;position:relative}
+.ph.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.content-error{margin:16px auto;padding:14px 18px;border:1px solid var(--red);border-radius:10px;background:var(--bg-2)}
 .ph span{font-family:var(--util);text-transform:uppercase;letter-spacing:.12em;font-weight:600;font-size:.8rem;color:var(--muted);background:var(--bg);padding:.3em .6em;border-radius:4px}
 @media (max-width:700px){.ph-row{grid-template-columns:1fr 1fr}.ph:first-child{grid-column:1/-1}}
 
@@ -353,38 +398,14 @@ section.alt{background:var(--bg-2)}
 footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-area-inset-bottom,0px))}
 .foot{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.9rem}
 .foot a{color:var(--fg)}
+.foot-brand{display:flex;align-items:center;gap:12px;text-decoration:none}.foot-mark{height:72px;width:72px;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}.foot-word{height:80px;width:auto;max-width:100%;min-width:0;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}@media (max-width:400px){.foot-mark{height:56px;width:56px}.foot-word{height:62px}}
 .social{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--util);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .social svg{width:20px;height:20px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="logo" viewBox="0 0 64 64">
-      <defs>
-        <linearGradient id="lg-coin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9B07A"/><stop offset=".5" stop-color="#9C7144"/><stop offset="1" stop-color="#5E4024"/></linearGradient>
-        <linearGradient id="lg-face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B98D5A"/><stop offset="1" stop-color="#7A5530"/></linearGradient>
-        <linearGradient id="lg-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F0D6A8"/><stop offset=".5" stop-color="#C79A64"/><stop offset="1" stop-color="#8E6438"/></linearGradient>
-      </defs>
-      <circle cx="32" cy="32" r="31" fill="url(#lg-coin)" stroke="#3A2814" stroke-width="1"/>
-      <circle cx="32" cy="32" r="26.5" fill="url(#lg-face)" stroke="#3A2814" stroke-width="1.2"/>
-      <circle cx="32" cy="32" r="27.6" fill="none" stroke="#EBCB98" stroke-width=".6" opacity=".6"/>
-      <path d="M32 9c3.5 4.5 8 7 7.4 13.5-.4 4-3.4 6.8-7.4 7.2-4-.4-7-3.2-7.4-7.2-.4-4.2 2-6.5 3.6-9 .4 2.4 1.4 3.8 2.6 4.6.2-3.6.4-6.4 1.2-9.1z" fill="#B3202C" stroke="#4A0E12" stroke-width="1"/>
-      <path d="M32 18.5c1.8 2.5 3.6 4 3.2 6.6-.3 2-1.6 3.2-3.2 3.4-1.6-.2-2.9-1.4-3.2-3.4-.3-2 .9-3 1.8-4.4.3 1 .8 1.6 1.3 1.9 0-1.5 0-2.8.1-4.1z" fill="#E8503E"/>
-      <g stroke="#3A2814" stroke-width=".8" fill="url(#lg-steel)" stroke-linejoin="round">
-        <g transform="translate(32 39) rotate(-38)">
-          <path d="M-4.2-22v6.5c0 2 1.6 3.4 3.2 3.8v12.2h2v-12.2c1.6-.4 3.2-1.8 3.2-3.8v-6.5h-1.4v6h-1.1v-6h-1.4v6h-1.1v-6h-1.4v6h-1.1v-6z"/>
-          <rect x="-2.6" y="1.5" width="5.2" height="16" rx="2.4"/>
-        </g>
-        <g transform="translate(32 39) rotate(38)">
-          <path d="M-1.6 0v-17c0-3.2 1.4-5.2 3.4-6.4.4 3.4.2 8.6-.6 12.4l-.2 11z"/>
-          <rect x="-2.6" y="1.5" width="5.2" height="16" rx="2.4"/>
-        </g>
-      </g>
-      <g font-family="Arial,sans-serif" font-weight="700" font-size="5.5" fill="#3A2814" text-anchor="middle">
-        <text transform="translate(32 39) rotate(-38) translate(0 13.6)">7</text>
-        <text transform="translate(32 39) rotate(38) translate(0 13.6)">7</text>
-      </g>
-    </symbol>
+    <symbol id="logo" viewBox="0 0 1148 928"><image href="assets/logo-full.jpg" width="1148" height="928"/></symbol>
     <symbol id="fb" viewBox="0 0 24 24"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></symbol>
   </defs>
 </svg>
@@ -392,36 +413,43 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
 <header class="site">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Seven Grill Sports Bar home">
-      <svg><use href="#logo"/></svg>
-      <span class="brand-name">Seven <span>Grill</span><small>Sports Bar</small></span>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/logo-mark.png">
+        <img class="brand-mark" src="assets/logo-mark-flicker.gif" alt="" width="256" height="256">
+      </picture>
+      <img class="brand-word" src="assets/wordmark.webp" alt="Seven Grill Sports Bar" width="1540" height="615">
     </a>
     <nav class="links" aria-label="Main">
       <a href="#menu">Menu</a>
       <a href="#happy-hour">Happy Hour</a>
       <a href="#specials">Specials</a>
       <a href="#games">Games</a>
+      <a href="schedule.html">Schedule</a>
       <a href="#visit">Visit</a>
     </nav>
-    <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to light mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <div class="bar-actions">
+    <button class="theme-btn" id="theme-btn" data-notext type="button" aria-label="Switch to light mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <a class="btn btn-red call-top" href="tel:+19419798657">Call Now</a>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span></button>
+    <button class="burger" id="burger" data-notext aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span></button>
+    </div>
   </div>
-  <div class="ticker" role="region" aria-label="Today's special and Happy Hour"><div class="ticker-track" id="ticker-track"></div></div>
+  <div class="ticker" role="region" aria-label="Today's special, Happy Hour and live scores"><div class="ticker-track" id="ticker-track"></div></div>
   <div class="wrap mnav" id="mnav" hidden>
     <a href="#menu">Menu</a>
     <a href="#happy-hour">Happy Hour</a>
     <a href="#specials">Specials</a>
     <a href="#games">Games</a>
+    <a href="schedule.html">Schedule</a>
     <a href="#visit">Visit</a>
     <a class="btn btn-red" href="tel:+19419798657">Call 941-979-8657</a>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero">
+  <section class="hero" data-section="Top of page">
     <div class="wrap hero-grid">
       <div>
-        <div class="status" id="status"><span class="dot"></span><span id="status-text">Open daily 11 AM</span></div>
+        <div class="status" id="status"><span class="dot"></span><span id="status-text" data-notext>Open daily 11 AM</span></div>
         <h1 id="slogan" aria-label="Eat. Drink. Cheer. Repeat."><span class="w" aria-hidden="true"><span style="--i:0">Eat.</span></span><span class="w" aria-hidden="true"><span style="--i:1">Drink.</span></span><span class="w" aria-hidden="true"><span style="--i:2">Cheer.</span></span><span class="w" aria-hidden="true"><span style="--i:3">Repeat.</span></span></h1>
         <p class="lede">Your go-to neighborhood sports bar! Tasty drinks, great food and even better company.</p>
         <div class="hero-actions">
@@ -430,11 +458,11 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
           <a class="btn" href="#visit">Location</a>
         </div>
       </div>
-      <div class="ph hero-ph"><span>Photo: the bar &amp; TVs</span></div>
+      <div class="ph hero-ph" id="hero-ph" data-notext><span>Photo: the bar &amp; TVs</span></div>
     </div>
   </section>
 
-  <section class="band alt" id="menu">
+  <section class="band alt" id="menu" data-section="Menu section">
     <div class="wrap">
       <div class="sec-head">
         <div><div class="eyebrow">Kitchen open all day</div><h2>The Menu</h2></div>
@@ -448,31 +476,39 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     </div>
   </section>
 
-  <section class="band" id="specials">
+  <section class="band" id="specials" data-section="Specials section">
     <div class="wrap">
       <div class="sec-head">
-        <div><div class="eyebrow">Something every night</div><h2>Weekly Specials</h2></div>
+        <div><div class="eyebrow">Tuesday – Thursday &amp; game days</div><h2>Weekly Specials</h2></div>
       </div>
       <div class="tabs" role="tablist" aria-label="Day of the week" id="day-tabs"></div>
       <div id="special-panel" role="tabpanel"></div>
+      <div class="special football" id="football"></div>
+      <div id="events"></div>
     </div>
   </section>
 
-  <section class="band alt" id="games">
+  <section class="band alt" id="games" data-section="Games &amp; Events calendar">
     <div class="wrap">
       <div class="sec-head">
         <div><div class="eyebrow">On the big screens</div><h2>Games &amp; Events</h2></div>
-        <p class="note">Football weekends, wing nights and everything in between. Pick a day to see what's on.</p>
+        <p class="note">Weekday specials, game days and events. Turn on <b>Game Days</b> to see every NFL, NBA &amp; MLB game. Pick a day to see what's on.</p>
+      </div>
+      <div class="cal-mode" id="cal-mode" role="group" aria-label="Calendar view">
+        <button type="button" data-mode="regular" aria-pressed="true">Specials</button>
+        <button type="button" data-mode="games" aria-pressed="false">Game Days</button>
       </div>
       <div class="filters" id="filters">
-        <button class="filter" aria-pressed="true" data-type="sports"><i class="t-sports"></i>Sports</button>
-        <button class="filter" aria-pressed="true" data-type="deal"><i class="t-deal"></i>Food Deals</button>
+        <button class="filter" aria-pressed="true" data-type="deal"><i class="t-deal"></i>Specials</button>
+        <button class="filter" aria-pressed="true" data-type="nfl"><i class="t-nfl"></i>NFL</button>
+        <button class="filter" aria-pressed="true" data-type="nba"><i class="t-nba"></i>NBA</button>
+        <button class="filter" aria-pressed="true" data-type="mlb"><i class="t-mlb"></i>MLB</button>
       </div>
       <div class="cal-wrap">
         <div class="cal">
           <div class="cal-top">
             <button class="icon-btn" id="prev" aria-label="Previous month">‹</button>
-            <h3 id="cal-title">Month</h3>
+            <h3 id="cal-title" data-notext>Month</h3>
             <button class="icon-btn" id="next" aria-label="Next month">›</button>
           </div>
           <div class="grid7" id="cal-dow"></div>
@@ -480,10 +516,10 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
         </div>
         <div class="cal-side">
           <div class="agenda" id="agenda" aria-live="polite"></div>
-          <div class="ph"><span>Photo: today's special</span></div>
+          <div class="ph" id="cal-ph" aria-label="Photo placeholder" data-notext><span></span></div>
         </div>
       </div>
-      <p class="cal-note">Shows our regular football schedule. Specific matchups vary week to week, so call 941-979-8657 to check that your game is on.</p>
+      <p class="cal-note" id="cal-note">Specials and events. Switch to <b>Game Days</b> to add every NFL, NBA &amp; MLB game. Want a game that's not on? Call 941-979-8657. <a href="schedule.html">See the full NFL, NBA &amp; MLB schedule →</a></p>
       <div class="tunity-cta">
         <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M20 9h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19 30v-5a5 5 0 0 1 10 0v5" fill="none" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round"/><rect x="17" y="28" width="4" height="6" rx="1.5" fill="var(--red)"/><rect x="27" y="28" width="4" height="6" rx="1.5" fill="var(--red)"/><path d="M39 17c2.5 2.5 2.5 9.5 0 12M43 13c4.5 4.5 4.5 15.5 0 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
         <div><h3>TV on mute? <span>Hear the game.</span></h3><p>Download the free Tunity app, point your phone at any of our TVs, and listen through your headphones.</p></div>
@@ -491,28 +527,21 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     </div>
   </section>
 
-  <section class="hh-band" id="happy-hour" aria-label="Happy Hour">
+  <section class="hh-band" id="happy-hour" aria-label="Happy Hour" data-section="Happy Hour band">
     <div class="wrap hh-strip">
-      <div class="hh-when"><span class="hh-k">Happy Hour</span><span class="hh-t num">2–6 PM</span><span class="hh-d">Mon – Fri</span></div>
-      <ul class="hh-deals">
-        <li><b class="num">$1</b>off drafts</li>
-        <li><b class="num">$1</b>off wells</li>
-        <li><b class="num">$3</b>off buckets</li>
-      </ul>
+      <div class="hh-when"><span class="hh-k">Happy Hour</span><span class="hh-t num" id="hh-t" data-notext>2–6 PM</span><span class="hh-d" id="hh-d" data-notext>Mon – Sun</span></div>
+      <ul class="hh-deals" id="hh-deals"></ul>
     </div>
   </section>
 
-  <section class="band" aria-label="Photos">
+  <section class="band" aria-label="Photos" data-section="Photo row">
     <div class="wrap">
-      <div class="ph-row">
-        <div class="ph"><span>Photo: the bar &amp; TVs</span></div>
-        <div class="ph"><span>Photo: wings</span></div>
-        <div class="ph"><span>Photo: smash burger</span></div>
+      <div class="ph-row" id="gallery">
       </div>
     </div>
   </section>
 
-  <section class="band alt" id="visit">
+  <section class="band alt" id="visit" data-section="Visit Us">
     <div class="wrap">
       <div class="sec-head">
         <div><h2>Visit Us</h2></div>
@@ -544,144 +573,148 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
 
 <footer>
   <div class="wrap foot">
-    <a class="brand" href="#top" aria-label="Back to top">
-      <svg style="width:48px;height:48px"><use href="#logo"/></svg>
-      <span class="brand-name" style="font-size:1.2rem">Seven <span>Grill</span><small>Sports Bar</small></span>
+    <a class="foot-brand" href="#top" aria-label="Back to top">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/logo-mark.png">
+        <img class="foot-mark" src="assets/logo-mark-flicker.gif" alt="" width="256" height="256">
+      </picture>
+      <img class="foot-word" src="assets/wordmark.webp" alt="Seven Grill Sports Bar" width="1540" height="615">
     </a>
     <span>1100 El Jobean Rd Unit 128, Port Charlotte, FL 33948 · <span class="num">941-979-8657</span></span>
     <a class="social" href="https://www.facebook.com/profile.php?id=61585700823777" target="_blank" rel="noopener"><svg><use href="#fb"/></svg>Facebook</a>
   </div>
 </footer>
 
-<div class="paper" id="paper" role="dialog" aria-modal="true" aria-labelledby="paper-title" hidden>
+<div class="paper" id="paper" data-section="Paper menu" role="dialog" aria-modal="true" aria-labelledby="paper-title" hidden>
   <div class="paper-sheet">
     <div class="paper-top">
-      <div class="paper-brand"><svg aria-hidden="true"><use href="#logo"/></svg><div><span class="brand-name" id="paper-title">Seven <span>Grill</span><small>Sports Bar</small></span><address><a href="https://www.google.com/maps/search/?api=1&amp;query=Seven+Grill+Sports+Bar+1100+El+Jobean+Rd+Unit+128+Port+Charlotte+FL+33948" target="_blank" rel="noopener">1100 El Jobean Rd Unit 128, Port Charlotte, FL 33948</a> · <a class="num" href="tel:+19419798657">941-979-8657</a></address></div></div>
-      <button class="btn" type="button" id="paper-close">Close</button>
+      <div class="paper-brand"><img class="paper-mark" src="assets/logo-mark.png" alt="" width="256" height="256"><img class="paper-word" src="assets/wordmark.webp" alt="" width="1540" height="615"><div><span class="brand-name sr-only" id="paper-title">Seven Grill Sports Bar</span><address><a href="https://www.google.com/maps/search/?api=1&amp;query=Seven+Grill+Sports+Bar+1100+El+Jobean+Rd+Unit+128+Port+Charlotte+FL+33948" target="_blank" rel="noopener">1100 El Jobean Rd Unit 128, Port Charlotte, FL 33948</a> · <a class="num" href="tel:+19419798657">941-979-8657</a></address></div></div>
+      <div class="paper-actions">
+        <a class="btn" href="pdf/seven-grill-menu.pdf" download>Download PDF</a>
+        <button class="btn" type="button" id="paper-print">Print</button>
+        <button class="btn" type="button" id="paper-close">Close</button>
+      </div>
     </div>
     <div id="paper-body"></div>
+    <!-- Links stay clickable when this menu is printed or saved as a PDF -->
+    <div class="paper-links">
+      <a href="https://diyseosupport.github.io/Red7/">Website</a>
+      <a href="https://diyseosupport.github.io/Red7/schedule.html">Game Schedule</a>
+      <a href="https://diyseosupport.github.io/Red7/#specials">Specials</a>
+      <a href="tel:+19419798657">Call 941-979-8657</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Seven+Grill+Sports+Bar+1100+El+Jobean+Rd+Unit+128+Port+Charlotte+FL+33948" target="_blank" rel="noopener">Directions</a>
+      <a href="https://www.facebook.com/profile.php?id=61585700823777" target="_blank" rel="noopener">Facebook</a>
+    </div>
   </div>
 </div>
 
 
+<script src="assets/site-text.js"></script>
 <script>
 (function(){
   /* ---------- Data ---------- */
-  var HOURS = {0:[11,21],1:[11,21],2:[11,21],3:[11,21],4:[11,21],5:[11,22],6:[11,22]};
+  var HOURS = {0:[0,0],1:[0,0],2:[0,0],3:[0,0],4:[0,0],5:[0,0],6:[0,0]};   // filled from content/hours.json
+  var T=(window.SITE&&SITE.T)||function(s,v){return v?s.replace(/\{(\w+)\}/g,function(m,k){return k in v?v[k]:m}):s};
   var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   var SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
-  var PLATTERS = [
-    {n:"90¢ Wings",p:"$.90",d:"Naked, breaded or boneless, in any of our 15 flavors."},
-    {n:"Appetizer Sampler",p:"$18",d:"Mozzarella sticks, onion rings, fried mushrooms and jalapeño poppers. Served with marinara, chipotle ranch & ranch."},
-    {n:"Spinach & Artichoke Dip",p:"$10",d:"Served with tortilla chips."},
-    {n:"Chili Cheese Fries",p:"$10",d:"Fries topped with chili and cheese."}
-  ];
-  var GAME_DRINKS = [
-    {n:"Domestic Buckets",p:"$14",d:"Budweiser, Bud Light & Michelob Ultra."},
-    {n:"Seltzer Buckets",p:"$20",d:"NÜTRL or Surfside."}
-  ];
-  var SPECIALS = {
-    1:{t:"Wing Monday",price:"75¢ wings",d:"All day and all night. Naked, breaded or boneless, in any of our 15 flavors."},
-    2:{t:"Nacho Tuesday",price:"$10 beef nachos",d:"Beef nachos on tortilla or house chips, topped with lettuce, tomatoes, onions, jalapeños and queso. Served with sour cream and salsa. All day."},
-    3:{t:"Burger Wednesday",price:"$10 burger & fries",d:"A burger with fries for $10, all day."},
-    4:{t:"Thursday Special",price:"Coming soon",d:""},
-    5:{t:"Mac Attack Friday",price:"$15 Loaded Mac",d:"Mac & cheese piled high with fried chicken strips in hot honey garlic sauce, or BBQ pulled pork with onion strings."},
-    6:{t:"Game Day Saturday",price:"90¢ wings",d:"College football is on. 90¢ wings, $14 and $20 buckets, and shareable plates for the table. All game-day specials start at pregame.",platters:true},
-    0:{t:"Game Day Sunday",price:"90¢ wings",d:"NFL Sunday. 90¢ wings, $14 and $20 buckets, and shareable plates for the table. All game-day specials start at pregame.",platters:true}
-  };
+  /* ---------- Content (edited by the manager at /admin, stored in content/*.json) ---------- */
+  var SPECIALS={},dayOrder=[],GAMEDAY={drinks:[],food:[],days:[]},EVENTS=[],HH={start:null,end:null,days:"",deals:[]},PHOTOS={};
+  var MENU=[],COCKTAILS=[],BEER=[],FLAVORS=[],FAVS={},WINGS={sizes:[],styles:[]},NACHOS={proteins:[],chips:[]},SIDES={regular:[],premium:[]};
+  var CONTENT_FILES=["hours","happy-hour","specials","events","menu","photos"];
+  function tnum(v){var m=/^(\d{1,2}):(\d{2})/.exec(v||"");return m?+m[1]+(+m[2])/60:null}
+  function dayIndex(n){return DAYS.indexOf(n)}
+  function photoHTML(src,label,cls){
+    cls=cls?" "+cls:"";
+    if(src)return '<div class="ph has-img'+cls+'"><img src="'+esc(src)+'" alt="'+esc(label||"")+'" loading="lazy"></div>';
+    return '<div class="ph'+cls+'" aria-label="'+esc(T("Photo placeholder"))+'"><span>'+esc(label||T("Photo"))+'</span></div>';
+  }
+  function applyContent(c){
+    (c.hours.days||[]).forEach(function(d){
+      var i=dayIndex(d.day);if(i<0)return;
+      var o=tnum(d.open),cl=tnum(d.close);
+      if(d.closed||o==null||cl==null){HOURS[i]=[0,0];return}
+      if(cl<=o)cl+=24;            // closes after midnight
+      HOURS[i]=[o,cl];
+    });
+    var hh=c["happy-hour"];
+    HH={start:tnum(hh.start),end:tnum(hh.end),days:hh.days_label||"",deals:hh.deals||[],photo:hh.photo||"",label:hh.photo_label||""};
+    SPECIALS={};dayOrder=[];
+    (c.specials.weekly||[]).forEach(function(w){
+      var i=dayIndex(w.day);if(i<0)return;
+      SPECIALS[i]={t:w.name||"",price:w.price||"",d:w.description||"",cal:w.calendar_title||w.price||w.name,calNote:w.calendar_note||T("All day"),photo:w.photo||"",img:w.photo_label||""};
+    });
+    [1,2,3,4,5,6,0].forEach(function(i){if(SPECIALS[i])dayOrder.push(i)});
+    var g=c.specials.game_day||{};
+    var pl=function(x){return {n:x.name||"",p:x.price||"",d:x.description||""}};
+    GAMEDAY={title:g.title||T("Game Day Specials"),subtitle:g.subtitle||"",intro:g.intro||"",line:g.calendar_line||"",photo:g.photo||"",img:g.photo_label||"",
+      days:(g.calendar_days||[]).map(dayIndex).filter(function(i){return i>=0}),drinks:(g.drinks||[]).map(pl),food:(g.food||[]).map(pl)};
+    EVENTS=(c.events.events||[]).map(function(e){
+      var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(e.date||"");
+      return m?{title:e.title||"",date:new Date(+m[1],+m[2]-1,+m[3]),card:e.card_line||"",details:e.details||"",line:e.calendar_line||e.details||"",photo:e.photo||"",img:e.photo_label||""}:null;
+    }).filter(Boolean).sort(function(a,b){return a.date-b.date});
+    var m=c.menu;FAVS={};
+    var fav=function(cat,n,on){if(on)(FAVS[cat]=FAVS[cat]||[]).push(n)};
+    var row=function(cat){return function(it){fav(cat,it.name,it.favorite);return [it.name,it.price==null||it.price===""?null:it.price,it.description||"",it.extras||""]}};
+    MENU=(m.categories||[]).map(function(cat){
+      var o={id:cat.id,name:cat.name,note:cat.note||""};
+      if(cat.type&&cat.type!=="standard")o.special=cat.type;else o.items=(cat.items||[]).map(row(cat.id));
+      return o;
+    });
+    var w=m.wings||{};WINGS={sizes:(w.sizes||[]).map(row("wings")),styles:w.styles||[]};
+    FLAVORS=(w.flavors||[]).map(function(f){fav("wings",f.name,f.favorite);return f.name});
+    var n=m.nachos||{};NACHOS={price:n.price,description:n.description||"",proteins:(n.proteins||[]).map(function(x){fav("nachos",x.name,x.favorite);return x.name}),chips:n.chips||[]};
+    var sd=m.sides||{};SIDES={regular_price:sd.regular_price,premium_price:sd.premium_price,
+      regular:(sd.regular||[]).map(function(x){fav("sides",x.name,x.favorite);return x.name}),
+      premium:(sd.premium||[]).map(function(x){fav("sides",x.name,x.favorite);return x.name})};
+    var b=m.bar||{};COCKTAILS=(b.cocktails||[]).map(row("bar"));
+    BEER=(b.beer||[]).map(function(g){return {g:g.group,note:g.note||"",items:(g.items||[]).map(function(i){return [i.name,i.price]})}});
+    PHOTOS=c.photos||{};
+  }
+  function loadContent(){
+    return Promise.all(CONTENT_FILES.map(function(f){
+      return fetch("content/"+f+".json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(f);return r.json()});
+    })).then(function(list){var c={};CONTENT_FILES.forEach(function(f,i){c[f]=list[i]});applyContent(c)});
+  }
 
-  var MENU = [
-    {id:"starters",name:"Starters",items:[
-      ["Calamari",14,"Drizzled in Thai chili, topped with peanuts."],
-      ["Chips & Salsa",9,"","+$2 spinach dip · +$2 queso"],
-      ["Mozzarella Sticks",10,"Served with marinara."],
-      ["Pub Pretzels",14,"3 pretzels, served with beer cheese."],
-      ["Southwest Eggrolls",12,"Served with Thai chili."],
-      ["Quesadilla",16,"Chicken or BBQ pork, cheddar cheese & chipotle ranch."],
-      ["Bang Bang Shrimp",14,"8 large shrimp tossed in bang bang sauce."],
-      ["Coconut Shrimp",15,"8 large shrimp, served with piña colada sauce."],
-      ["Fried Pickles",12,"Pickle chips, served with ranch."],
-      ["Fried Pickle Bombs",15,"Fried pickles stuffed with cream cheese."],
-      ["Street Corn Ribs",12,"6 corn ribs tossed in a Mexican-style crema."],
-      ["Fried Cauliflower",12,"15 pieces of cauliflower tossed in the sauce of your choice."],
-      ["Loaded Fries",10,"Fries loaded with garlic aioli & parmesan.","+$2 chili & queso · +$3 chicken bacon ranch"],
-      ["Jalapeño Poppers",14,"8 fried poppers, served with Thai chili."],
-      ["Onion Rings",12,"Fried onion rings, served with petal sauce."],
-      ["Fried Mushrooms",12,"Fried mushrooms, served with ranch."]
-    ]},
-    {id:"wings",name:"Wings",special:"wings"},
-    {id:"nachos",name:"Nachos",special:"nachos"},
-    {id:"salads",name:"Salads",note:"All salads $12. Add chicken +$4, shrimp +$4 or salmon +$6. Dressings: ranch, bleu cheese, honey mustard, raspberry vinaigrette, Italian.",items:[
-      ["Mixed Berry Salad",12,"Spinach, strawberries, blueberries, goat cheese, candied pecans, with raspberry vinaigrette."],
-      ["Southwest Salad",12,"Romaine, corn salsa, tortilla strips, pico de gallo, guacamole, with chipotle ranch."],
-      ["Caesar Salad",12,"Romaine, parmesan, croutons, tossed in Caesar dressing."],
-      ["House Salad",12,"Spring mix, tomatoes, onions, cucumbers, cheese, croutons, with your choice of dressing."]
-    ]},
-    {id:"burgers",name:"Burgers",note:"Served with one side: fries, house chips, broccoli or coleslaw. +$2 to upgrade to a premium side.",items:[
-      ["Build Your Own Burger",15,"½ lb burger topped with your choice of cheese, lettuce, tomato, onion, pickle.","+$0.50 for additional toppings"],
-      ["Black & Bleu Burger",16,"½ lb blackened burger, topped with bleu cheese crumbles & caramelized onions."],
-      ["Seven Grill Smash Burger",16,"Two ¼ lb patties, topped with cheddar cheese, bacon, caramelized onions & 1000 Island dressing."],
-      ["Dirty Smash Burger",16,"Two ¼ lb patties, topped with pepper jack cheese, bacon & onion jam & chipotle ranch."],
-      ["Mushroom & Swiss Burger",16,"½ lb burger, topped with grilled mushrooms, caramelized onions, Swiss cheese & garlic aioli."],
-      ["BBQ Bacon Burger",17,"½ lb burger, topped with cheddar cheese, bacon, fried onion strings & BBQ sauce."],
-      ["Fiesta Burger",18,"½ lb burger, topped with cheddar cheese, shredded lettuce, pico de gallo, guacamole, chipotle ranch & tortilla strips."]
-    ]},
-    {id:"handhelds",name:"Handhelds",note:"Served with one side: fries, house chips, broccoli or coleslaw. +$2 to upgrade to a premium side.",items:[
-      ["Hot Honey Chicken Sandwich",16,"Fried chicken breast, tossed in hot honey sriracha sauce, topped with coleslaw."],
-      ["Chicken Sandwich",16,"Blackened, grilled or fried chicken breast, topped with lettuce, tomato, onion & pickles."],
-      ["Chicken Caesar Wrap",16,"Blackened, grilled or fried chicken with romaine, parmesan & Caesar dressing."],
-      ["Buffalo Chicken Wrap",16,"Fried chicken, tossed in your choice of buffalo sauce, with lettuce, tomatoes, cheddar cheese & onions."],
-      ["Philly Cheesesteak",16,"Shaved steak, American cheese, sautéed onions, mushrooms & peppers."],
-      ["Reuben",15,"Thin-sliced corned beef, Swiss cheese, sauerkraut & 1000 Island, served on marble rye bread."],
-      ["BBQ Pulled Pork",15,"BBQ pork topped with fried onion strings & BBQ sauce."],
-      ["BLT",12,"Bacon, lettuce, tomato & mayo, served on white toast."],
-      ["Club",15,"Ham, turkey, American cheese, lettuce, tomato, bacon & mayo, served on white toast."],
-      ["Chicken Club",16,"Grilled chicken breast with bacon, lettuce & tomato, topped with BBQ sauce, served on a bun."],
-      ["Italian Wrap",15,"Ham, turkey, pepperoni, provolone cheese, spinach, tomato & Italian dressing."],
-      ["Chicken Tenders",16,"5 fried tenders with your choice of sauce."]
-    ]},
-    {id:"sides",name:"Sides",special:"sides"},
-    {id:"entrees",name:"Entrées",items:[
-      ["Steak Street Tacos",20,"3 tacos with strip steak, topped with cotija cheese, onion, cilantro, corn salsa, salsa verde & Mexican-style crema. Served with chips & salsa."],
-      ["Tuscan Chicken Pasta",22,"Blackened chicken breast over angel hair pasta with a creamy alfredo base, mixed with sun-dried tomatoes, bacon & spinach."],
-      ["Bourbon Glazed Salmon",20,"Glazed honey bourbon salmon, served with mashed potatoes & grilled broccoli."],
-      ["Smothered Chicken",20,"Blackened chicken breast, topped with sautéed mushrooms, peppers, onions, white cheddar cheese & gravy, served over mashed potatoes."],
-      ["Loaded Mac & Cheese",18,"Mac & cheese topped with 3 fried chicken strips tossed in hot honey garlic sauce, onions & bacon, or BBQ pulled pork topped with onion strings."],
-      ["Lori's Chicken Parmesan",20,"Fried chicken breast, topped with marinara, parmesan & mozzarella cheese, served over angel hair pasta."]
-    ]}
-  ];
-  MENU.push({id:"kids",name:"Kids",note:"Every kids meal is $7.",items:[
-    ["Chicken Tenders",null,"2 tenders with your choice of sauce."],
-    ["Cheeseburger",null,"¼ lb patty with American cheese."],
-    ["Flatbread",null,"Marinara & mozzarella cheese.","+$1 pepperoni"],
-    ["Grilled Cheese",null,"White bread grilled with American cheese."],
-    ["Cheese Quesadilla",null,"Grilled tortilla stuffed with cheddar cheese."],
-    ["Traditional or Boneless Wings",null,"5 wings tossed in your choice of sauce."]
-  ]});
-  MENU.push({id:"bar",name:"Bar",special:"bar"});
-  var COCKTAILS = [
-    ["Rum Runner",12,"Bacardi, banana, blackberry, OJ, pineapple, grenadine, spiced rum floater."],
-    ["Bahama Mama",10,"Malibu, banana, OJ, pineapple, cranberry."],
-    ["Margarita",12,"Don Julio, triple sec, OJ, margarita mix."],
-    ["Bloody Mary",12,"Absolut, Bloody Mary mix."],
-    ["Old Fashioned",12,"Maker's Mark, simple syrup, bitters, muddled orange."],
-    ["Mule",10,"Tito's, ginger beer."],
-    ["Paradise Punch",10,"Absolut Mandrin, peach schnapps, OJ, pineapple, cranberry."],
-    ["Long Island",12,"Vodka, gin, rum, tequila, triple sec, sour, Coke."]
-  ];
-  var BEER = [
-    {g:"Draft",items:[["Michelob Ultra",5],["Bud Light",5],["Stella",6],["AmberBock",6],["Mango Cart",6],["Goose Island IPA",7],["Scotty's Hazy IPA",7],["Rollin Durby Red",7]]},
-    {g:"Bottles",items:[["Budweiser",4],["Bud Light",4],["Michelob Ultra",4],["Miller Lite",4],["Coors Light",5],["Select 55",4],["Corona Light",5],["Corona Extra",5],["Kona Big Wave",5],["Yuengling",5],["Heineken",5]]},
-    {g:"Cans",items:[["Coral Head",7],["Busch Light",4],["My Boy Blueberry",7],["3 Daughters Blonde",7],["NÜTRL",6],["Skimmers",6],["3 Daughters Cider",6],["Guinness",7]]}
-  ];
-  var FLAVORS = ["Mild","Medium","Hot","BBQ","Teriyaki","Thai Chili","Garlic Parm","Spicy Garlic","Hot Honey Sriracha","Blackened","Lemon Pepper","Cajun","Caribbean Jerk","Mesquite BBQ","Nashville Hot"];
+  function renderFootball(){
+    var g=GAMEDAY,el=$("football");
+    var card=function(x){return '<div class="platter"><b>'+esc(x.n)+'<span>'+esc(x.p)+'</span></b>'+(x.d?'<p style="color:var(--muted)">'+esc(x.d)+'</p>':'')+'</div>'};
+    if(!g.drinks.length&&!g.food.length){el.hidden=true;return}
+    el.className="special football has-ph";
+    el.innerHTML='<div><h3>'+esc(g.title)+'</h3>'+(g.subtitle?'<div class="price">'+esc(g.subtitle)+'</div>':'')+(g.intro?'<p>'+esc(g.intro)+'</p>':'')
+      +(g.drinks.length?'<div class="group-label">'+esc(T("Drink specials"))+'</div><div class="platters">'+g.drinks.map(card).join("")+'</div>':'')
+      +(g.food.length?'<div class="group-label">'+esc(T("Food specials"))+'</div><div class="platters">'+g.food.map(card).join("")+'</div>':'')+'</div>'
+      +photoHTML(g.photo,g.img);
+  }
+  // One-time events: shown in Specials from 60 days before until the day has passed
+  function renderEvents(){
+    var today=new Date(NOW.y,NOW.m,NOW.d),soon=new Date(NOW.y,NOW.m,NOW.d+60);
+    $("events").innerHTML=EVENTS.filter(function(e){return e.date>=today&&e.date<=soon}).map(function(e){
+      return '<div class="special football has-ph"><div><h3>'+esc(e.title)+'</h3>'+(e.card?'<div class="price">'+esc(e.card)+'</div>':'')+(e.details?'<p>'+esc(e.details)+'</p>':'')+'</div>'+photoHTML(e.photo,e.img)+'</div>';
+    }).join("");
+  }
+  function hhRange(){
+    if(HH.start==null||HH.end==null)return "";
+    var a=fmtH(HH.start).replace(":00",""),b=fmtH(HH.end).replace(":00","");
+    if(a.slice(-2)===b.slice(-2))a=a.slice(0,-3);      // "2–6 PM" instead of "2 PM–6 PM"
+    return a+"–"+b;
+  }
+  function renderHappyHour(){
+    $("hh-t").textContent=hhRange();$("hh-d").textContent=HH.days;
+    $("hh-deals").innerHTML=HH.deals.map(function(d){return '<li><b class="num">'+esc(d.amount)+'</b>'+esc(d.label)+'</li>'}).join("");
+  }
+  function renderPhotos(){
+    var h=PHOTOS.hero||{};
+    $("hero-ph").outerHTML=photoHTML(h.photo,h.label,"hero-ph").replace('class="ph','id="hero-ph" class="ph');
+    $("gallery").innerHTML=(PHOTOS.gallery||[]).map(function(x){return photoHTML(x.photo,x.label)}).join("");
+  }
 
   /* ---------- Helpers ---------- */
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function $(id){return document.getElementById(id)}
-  function fmtH(h){var hr=Math.floor(h),m=Math.round((h-hr)*60);var ap=hr>=12?"PM":"AM";var x=hr%12||12;return x+(m?":"+String(m).padStart(2,"0"):"")+" "+ap}
+  function fmtH(h){h=h%24;var hr=Math.floor(h),m=Math.round((h-hr)*60);var ap=hr>=12?"PM":"AM";var x=hr%12||12;return x+(m?":"+String(m).padStart(2,"0"):"")+" "+ap}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 
   // Current time in Port Charlotte (Eastern)
@@ -698,19 +731,21 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
   /* ---------- Status ---------- */
   function renderStatus(){
     var hrs=HOURS[NOW.dow],el=$("status"),t=$("status-text"),txt;
-    var open=NOW.h>=hrs[0]&&NOW.h<hrs[1];
+    var open=hrs[1]>hrs[0]&&NOW.h>=hrs[0]&&NOW.h<hrs[1];
     if(open){
       el.classList.add("open");
-      txt="Open now · until "+fmtH(hrs[1]);
+      txt=T("Open now · until {time}",{time:fmtH(hrs[1])});
     }else{
       el.classList.remove("open");
-      txt=NOW.h<hrs[0]?"Closed · opens today at "+fmtH(hrs[0]):"Closed · opens tomorrow at "+fmtH(HOURS[(NOW.dow+1)%7][0]);
+      if(hrs[1]>hrs[0]&&NOW.h<hrs[0])txt=T("Closed · opens today at {time}",{time:fmtH(hrs[0])});
+      else{txt=T("Closed");for(var k=1;k<=7;k++){var nd=(NOW.dow+k)%7,nh=HOURS[nd];if(nh[1]>nh[0]){txt=T("Closed · opens {day} at {time}",{day:k===1?T("tomorrow"):DAYS[nd],time:fmtH(nh[0])});break}}}
     }
     t.textContent=txt;
   }
 
   /* ---------- Specials ---------- */
-  var dayOrder=[1,2,3,4,5,6,0];
+  // Today if it has a special, otherwise the next special day
+  function nextSpecialDay(){for(var i=0;i<7;i++){var d=(NOW.dow+i)%7;if(SPECIALS[d])return d}return null}
   function renderSpecialTabs(){
     var tabs=$("day-tabs");
     tabs.innerHTML=dayOrder.map(function(d){
@@ -718,35 +753,31 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     }).join("");
     tabs.addEventListener("click",function(e){var b=e.target.closest(".tab");if(b)showSpecial(+b.dataset.day)});
     keyNav(tabs);
-    showSpecial(NOW.dow);
+    if(nextSpecialDay()==null){$("special-panel").innerHTML="";return}
+    showSpecial(nextSpecialDay());
   }
   function showSpecial(d){
     var s=SPECIALS[d];
     document.querySelectorAll("#day-tabs .tab").forEach(function(b){b.setAttribute("aria-selected",+b.dataset.day===d?"true":"false");b.tabIndex=+b.dataset.day===d?0:-1});
     $("special-panel").setAttribute("aria-labelledby","dt-"+d);
-    var html='<div class="special"><div><h3>'+esc(s.t)+'</h3><div class="price">'+esc(s.price)+'</div><p>'+esc(s.d)+'</p>';
-    if(s.platters){
-      var card=function(p){return '<div class="platter"><b>'+esc(p.n)+'<span>'+p.p+'</span></b><p style="color:var(--muted)">'+esc(p.d)+'</p></div>'};
-      html+='<div class="group-label">Game-day drinks</div><div class="platters">'+GAME_DRINKS.map(card).join("")+'</div>';
-      html+='<div class="group-label">Game-day food</div><div class="platters">'+PLATTERS.map(card).join("")+'</div>';
-    }
-    html+='</div></div>';
+    var html='<div class="special has-ph"><div><h3>'+esc(s.t)+'</h3><div class="price">'+esc(s.price)+'</div><p>'+esc(s.d)+'</p>';
+    html+='</div>'+photoHTML(s.photo,s.img)+'</div>';
     $("special-panel").innerHTML=html;
   }
 
   /* ---------- Menu ---------- */
   // shortcut: picks are placeholders until the owner confirms
-  var FAVS={starters:["Bang Bang Shrimp","Fried Pickle Bombs"],wings:["Garlic Parm","Hot Honey Sriracha"],nachos:["Beef","BBQ Pork"],salads:["Mixed Berry Salad","Southwest Salad"],burgers:["Seven Grill Smash Burger","Black & Bleu Burger"],handhelds:["Hot Honey Chicken Sandwich","Philly Cheesesteak"],sides:["Sweet Potato Fries","Mac & Cheese"],entrees:["Lori's Chicken Parmesan","Tuscan Chicken Pasta"],kids:["Chicken Tenders","Cheeseburger"],bar:["Rum Runner","Margarita"]};
-  var MARK='<svg class="fav-mark" role="img" aria-label="Fan favorite"><use href="#logo"/></svg>';
+
+  function favMark(){return '<svg class="fav-mark" role="img" aria-label="'+esc(T("Fan favorite"))+'"><use href="#logo"/></svg>'}
   function isFav(cat,n){return (FAVS[cat]||[]).indexOf(n)>=0}
-  function chip(cat,n,tag){var f=isFav(cat,n);tag=tag||"span";return '<'+tag+' class="chip'+(f?' fav-chip':'')+'">'+esc(n)+(f?MARK:'')+'</'+tag+'>'}
+  function chip(cat,n,tag){var f=isFav(cat,n);tag=tag||"span";return '<'+tag+' class="chip'+(f?' fav-chip':'')+'">'+esc(n)+(f?favMark():'')+'</'+tag+'>'}
   function itemHTML(it,cat){
     var fav=isFav(cat,it[0]);
-    return '<div class="item'+(fav?' fav-item':'')+'"><div class="item-top"><h4>'+esc(it[0])+(fav?MARK:'')+'</h4>'+(it[1]==null?'':'<span class="lead"></span><span class="p num">'+it[1]+'</span>')+'</div>'+(it[2]?'<p>'+esc(it[2])+'</p>':'')+(it[3]?'<div class="add">'+esc(it[3])+'</div>':'')+'</div>';
+    return '<div class="item'+(fav?' fav-item':'')+'"><div class="item-top"><h4>'+esc(it[0])+(fav?favMark():'')+'</h4>'+(it[1]==null?'':'<span class="lead"></span><span class="p num">'+it[1]+'</span>')+'</div>'+(it[2]?'<p>'+esc(it[2])+'</p>':'')+(it[3]?'<div class="add">'+esc(it[3])+'</div>':'')+'</div>';
   }
   function renderMenu(){
-    $("menu-nav").innerHTML='<li><a href="#menu-panel">Full Menu</a></li>'+MENU.map(function(c){return '<li><a href="#cat-'+c.id+'">'+esc(c.name)+'</a></li>'}).join("");
-    $("menu-panel").innerHTML='<div class="full-head"><h3>Full Menu</h3><button class="btn" type="button" id="paper-open" aria-haspopup="dialog">View paper menu</button></div>'+MENU.map(function(c){return '<section class="full-cat" id="cat-'+c.id+'"><h3>'+esc(c.name)+'</h3>'+catHTML(c)+'</section>'}).join("");
+    $("menu-nav").innerHTML='<li><a href="#menu-panel">'+esc(T("Full Menu"))+'</a></li>'+MENU.map(function(c){return '<li><a href="#cat-'+c.id+'">'+esc(c.name)+'</a></li>'}).join("");
+    $("menu-panel").innerHTML='<div class="full-head"><h3>'+esc(T("Full Menu"))+'</h3><button class="btn" type="button" id="paper-open" aria-haspopup="dialog">'+esc(T("View paper menu"))+'</button></div>'+MENU.map(function(c){return '<section class="full-cat" id="cat-'+c.id+'"><h3>'+esc(c.name)+'</h3>'+catHTML(c)+'</section>'}).join("");
     var paper=$("paper"),opener=$("paper-open");
     function setPaper(on){paper.hidden=!on;document.documentElement.classList.toggle("paper-on",on);document.body.style.overflow=on?"hidden":"";(on?$("paper-close"):opener).focus()}
     opener.addEventListener("click",function(){
@@ -754,25 +785,29 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
       setPaper(true);
     });
     $("paper-close").addEventListener("click",function(){setPaper(false)});
+    $("paper-print").addEventListener("click",function(){window.print()});
     paper.addEventListener("click",function(e){if(e.target===paper)setPaper(false)});
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!paper.hidden)setPaper(false)});
   }
   function catHTML(c){
     var h="",fav=function(it){return itemHTML(it,c.id)};
     if(c.special==="wings"){
-      h+='<div class="items">'+[["6 Wings","10"],["10 Wings","15"],["20 Wings","25"]].map(fav).join("")+'</div>';
-      h+='<div class="group-label">Pick your style</div><div class="wing-styles">'+["Breaded","Naked","Boneless"].map(function(n){return '<figure class="wing-style"><div class="ph" aria-label="Photo: '+n.toLowerCase()+' wings with a cold beer"><span>Photo + beer</span></div><figcaption>'+n+'</figcaption></figure>'}).join("")+'</div>';
-      h+='<div class="group-label">Pick your flavor · '+FLAVORS.length+' choices</div><div class="flavors">'+FLAVORS.map(function(f){return chip("wings",f)}).join("")+'</div>';
+      if(c.note)h+='<p class="menu-note">'+esc(c.note)+'</p>';
+      h+='<div class="items">'+WINGS.sizes.map(fav).join("")+'</div>';
+      h+='<div class="group-label">'+esc(T("Pick your style"))+'</div><div class="wing-styles">'+WINGS.styles.map(function(n){var ws=PHOTOS.wing_styles||{};return '<figure class="wing-style">'+photoHTML(ws.photo,ws.label||T("Photo + beer"))+'<figcaption>'+esc(n)+'</figcaption></figure>'}).join("")+'</div>';
+      h+='<div class="group-label">'+esc(T("Pick your flavor · {count} choices",{count:FLAVORS.length}))+'</div><div class="flavors">'+FLAVORS.map(function(f){return chip("wings",f)}).join("")+'</div>';
     }else if(c.special==="nachos"){
-      h+='<div class="items"><div class="item" style="grid-column:1/-1"><div class="item-top"><h4>Nachos</h4><span class="lead"></span><span class="p num">16</span></div><p>Topped with lettuce, tomatoes, onions, jalapeños and queso. Served with sour cream &amp; salsa.</p></div></div>';
-      h+='<div class="group-label">Pick your protein</div><div class="styles">'+["Beef","Chili","Chicken","BBQ Pork"].map(function(n){return chip("nachos",n)}).join("")+'</div>';
-      h+='<div class="group-label">Pick your chips</div><div class="flavors"><span class="chip">Tortilla Chips</span><span class="chip">House Chips</span></div>';
+      if(c.note)h+='<p class="menu-note">'+esc(c.note)+'</p>';
+      h+='<div class="items"><div class="item" style="grid-column:1/-1"><div class="item-top"><h4>'+esc(c.name)+'</h4><span class="lead"></span><span class="p num">'+esc(NACHOS.price)+'</span></div><p>'+esc(NACHOS.description)+'</p></div></div>';
+      h+='<div class="group-label">'+esc(T("Pick your protein"))+'</div><div class="styles">'+NACHOS.proteins.map(function(n){return chip("nachos",n)}).join("")+'</div>';
+      h+='<div class="group-label">'+esc(T("Pick your chips"))+'</div><div class="flavors">'+NACHOS.chips.map(function(n){return '<span class="chip">'+esc(n)+'</span>'}).join("")+'</div>';
     }else if(c.special==="bar"){
-      h+='<div class="group-label" style="margin-top:0">Cocktails</div><div class="items">'+COCKTAILS.map(fav).join("")+'</div>';
+      if(c.note)h+='<p class="menu-note">'+esc(c.note)+'</p>';
+      h+='<div class="group-label" style="margin-top:0">'+esc(T("Cocktails"))+'</div><div class="items">'+COCKTAILS.map(fav).join("")+'</div>';
       h+='<div class="beer">'+BEER.map(function(b){return '<div class="side-card"><div class="item-top"><h4>'+b.g+'</h4></div>'+(b.note?'<p class="beer-note">'+esc(b.note)+'</p>':'')+'<ul class="beer-list">'+b.items.map(function(i){return '<li><span>'+esc(i[0])+'</span><span class="lead"></span><b class="num">'+i[1]+'</b></li>'}).join("")+'</ul></div>'}).join("")+'</div>';
     }else if(c.special==="sides"){
-      h+='<div class="sides"><div class="side-card"><div class="item-top"><h4>Regular</h4><span class="lead"></span><span class="p num">4</span></div><ul>'+["French Fries","House Chips","Coleslaw","Broccoli"].map(function(n){return chip("sides",n,"li")}).join("")+'</ul></div>';
-      h+='<div class="side-card"><div class="item-top"><h4>Premium</h4><span class="lead"></span><span class="p num">6</span></div><ul>'+["Onion Strings","Sweet Potato Fries","Mac & Cheese","Mashed Potatoes","House Salad","Caesar Salad"].map(function(n){return chip("sides",n,"li")}).join("")+'</ul></div></div>';
+      h+='<div class="sides"><div class="side-card"><div class="item-top"><h4>'+esc(T("Regular"))+'</h4><span class="lead"></span><span class="p num">'+esc(SIDES.regular_price)+'</span></div><ul>'+SIDES.regular.map(function(n){return chip("sides",n,"li")}).join("")+'</ul></div>';
+      h+='<div class="side-card"><div class="item-top"><h4>'+esc(T("Premium"))+'</h4><span class="lead"></span><span class="p num">'+esc(SIDES.premium_price)+'</span></div><ul>'+SIDES.premium.map(function(n){return chip("sides",n,"li")}).join("")+'</ul></div></div>';
     }else{
       if(c.note)h+='<p class="menu-note">'+esc(c.note)+'</p>';
       h+='<div class="items">'+c.items.map(fav).join("")+'</div>';
@@ -795,21 +830,49 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
   var NFL=[new Date(2026,8,13),new Date(2027,0,10)];
   var CFB=[new Date(2026,7,29),new Date(2026,11,12)];
   function inRange(d,r){return d>=r[0]&&d<=r[1]}
+  /* Calendar view: "regular" = specials & events only; "games" = plus live NFL/NBA/MLB games (ESPN public feed) */
+  var CAL_MODE="regular";   // always opens on Specials
+  var GAMES={},GAME_MONTHS={};   // GAMES["2026-12-06"]=[...]; GAME_MONTHS["2026-11"]="loading"|"ok"|"err"
+  var LEAGUES=[["NFL","football/nfl"],["NBA","basketball/nba"],["MLB","baseball/mlb"]];
+  function dkey(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+  function loadGameMonth(y,m){
+    var mk=y+"-"+m;if(GAME_MONTHS[mk])return;
+    GAME_MONTHS[mk]="loading";
+    var pad=function(n){return(n<10?"0":"")+n};
+    var range=y+pad(m+1)+"01-"+y+pad(m+1)+pad(new Date(y,m+1,0).getDate());
+    Promise.all(LEAGUES.map(function(l){
+      return fetch("https://site.api.espn.com/apis/site/v2/sports/"+l[1]+"/scoreboard?limit=1000&dates="+range)
+        .then(function(r){if(!r.ok)throw 0;return r.json()})
+        .then(function(j){return {l:l[0],ev:j.events||[]}},function(){return {l:l[0],err:true}});
+    })).then(function(res){
+      GAME_MONTHS[mk]=res.every(function(x){return x.err})?"err":"ok";
+      res.forEach(function(x){(x.ev||[]).forEach(function(ev){
+        var c=(ev.competitions||[])[0]||{},tm=(c.competitors||[]).slice().sort(function(a){return a.homeAway==="away"?-1:1});
+        if(tm.length!==2)return;
+        var st=(ev.status||{}).type||{},dt=new Date(ev.date);
+        var et=new Date(dt.toLocaleString("en-US",{timeZone:"America/New_York"}));
+        var ab=function(t){return (t.team||{}).abbreviation||(t.team||{}).shortDisplayName||""};
+        var tv=((c.broadcasts||[])[0]||{}).names||[];
+        var when=st.state==="post"?T("Final")+" "+ab(tm[0])+" "+tm[0].score+" – "+ab(tm[1])+" "+tm[1].score:st.state==="in"?T("Live")+": "+(st.shortDetail||""):dt.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"});
+        var k=dkey(et);(GAMES[k]=GAMES[k]||[]).push({type:x.l.toLowerCase(),lg:x.l,t:+dt,title:ab(tm[0])+" @ "+ab(tm[1]),time:when+(tv.length&&st.state==="pre"?" · "+tv[0]:"")});
+      })});
+      Object.keys(GAMES).forEach(function(k){GAMES[k].sort(function(a,b){return a.t-b.t})});
+      renderCal();
+    });
+  }
   function eventsFor(d){
     var dow=d.getDay(),ev=[];
-    if(dow===0&&inRange(d,NFL))ev.push({type:"sports",title:"NFL Sunday",time:"1:00 PM & 4:25 PM kickoffs"});
-    if(dow===6&&inRange(d,CFB))ev.push({type:"sports",title:"College Football Saturday",time:"Games from noon to close"});
     var s=SPECIALS[dow];
-    if(dow===1)ev.push({type:"deal",title:"75¢ Wings",time:"All day"});
-    if(dow===2)ev.push({type:"deal",title:"$10 Beef Nachos",time:"All day"});
-    if(dow===3)ev.push({type:"deal",title:"$10 Burger & Fries",time:"All day"});
-    if(dow===5)ev.push({type:"deal",title:"$15 Loaded Mac & Cheese",time:"All day"});
-    if((dow===0&&inRange(d,NFL))||(dow===6&&inRange(d,CFB)))ev.push({type:"deal",title:"Game Day Specials",time:"90¢ wings, $14 & $20 buckets. All game-day specials start at pregame."});
+    if(s)ev.push({type:"deal",title:s.cal,time:s.calNote,img:s.img,photo:s.photo});
+    if(GAMEDAY.line&&GAMEDAY.days.indexOf(dow)>=0)ev.push({type:"deal",title:GAMEDAY.title,time:GAMEDAY.line,img:GAMEDAY.img,photo:GAMEDAY.photo});
+    EVENTS.forEach(function(e){if(+e.date===+new Date(d.getFullYear(),d.getMonth(),d.getDate()))ev.push({type:"deal",title:e.title,time:e.line,img:e.img,photo:e.photo})});
+    if(CAL_MODE==="games")ev=ev.concat(GAMES[dkey(d)]||[]);
     return ev;
   }
-  var view={y:NOW.y,m:NOW.m},sel=new Date(NOW.y,NOW.m,NOW.d),active={sports:true,deal:true};
-  var COLORS={sports:"t-sports",deal:"t-deal"};
+  var view={y:NOW.y,m:NOW.m},sel=new Date(NOW.y,NOW.m,NOW.d),active={deal:true,nfl:true,nba:true,mlb:true};
+  var COLORS={deal:"t-deal",nfl:"t-nfl",nba:"t-nba",mlb:"t-mlb"};
   function renderCal(){
+    if(CAL_MODE==="games")loadGameMonth(view.y,view.m);
     $("cal-dow").innerHTML=SHORT.map(function(s){return '<div class="dow">'+s+'</div>'}).join("");
     $("cal-title").textContent=MONTHS[view.m]+" "+view.y;
     var first=new Date(view.y,view.m,1),start=first.getDay(),days=new Date(view.y,view.m+1,0).getDate(),h="";
@@ -827,42 +890,85 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     var ev=eventsFor(sel).filter(function(e){return active[e.type]});
     var isToday=+sel===+new Date(NOW.y,NOW.m,NOW.d);
     var hrs=HOURS[sel.getDay()];
-    var h='<h3>'+(isToday?'Today':DAYS[sel.getDay()])+'</h3><div class="sub">'+MONTHS[sel.getMonth()]+' '+sel.getDate()+' · Open '+fmtH(hrs[0])+' – '+fmtH(hrs[1])+'</div>';
-    if(ev.length){h+=ev.map(function(e){return '<div class="ev"><span class="bar-c '+COLORS[e.type]+'"></span><div><b>'+esc(e.title)+'</b><span>'+esc(e.time)+'</span></div></div>'}).join("")}
-    else if(!active.sports&&!active.deal){h+='<div class="empty">Turn on Sports or Food Deals to see what\'s happening.</div>'}
-    else h+='<div class="empty">No games or deals posted for this day.</div>';
+    var h='<h3>'+(isToday?esc(T("Today")):DAYS[sel.getDay()])+'</h3><div class="sub">'+MONTHS[sel.getMonth()]+' '+sel.getDate()+' · '+esc(hrs[1]>hrs[0]?T("Open {from} – {to}",{from:fmtH(hrs[0]),to:fmtH(hrs[1])}):T("Closed"))+'</div>';
+    var mk=sel.getFullYear()+"-"+sel.getMonth(),gs=GAME_MONTHS[mk];
+    if(CAL_MODE==="games"&&(active.nfl||active.nba||active.mlb)&&gs==="loading")h+='<div class="empty">'+esc(T("Loading NFL, NBA & MLB games…"))+'</div>';
+    if(CAL_MODE==="games"&&(active.nfl||active.nba||active.mlb)&&gs==="err")h+='<div class="empty">'+esc(T("Games couldn't load right now. See the"))+' <a href="schedule.html">'+esc(T("Schedule"))+'</a> '+esc(T("page or call 941-979-8657."))+'</div>';
+    if(ev.length){h+='<div class="evs">'+ev.map(function(e){return '<div class="ev"><span class="bar-c '+COLORS[e.type]+'"></span><div><b>'+(e.lg?'<span class="lg '+COLORS[e.type]+'">'+e.lg+'</span>':'')+esc(e.title)+'</b><span>'+esc(e.time)+'</span></div></div>'}).join("")+'</div>'}
+    else if(!active.deal&&!active.nfl&&!active.nba&&!active.mlb){h+='<div class="empty">'+esc(T("Turn on Specials or a league to see what's happening."))+'</div>'}
+    else h+='<div class="empty">'+esc(T("No games or specials posted for this day."))+'</div>';
     $("agenda").innerHTML=h;
+    // Photo box: the day's flyer (one-time event first), else the daily happy hour flyer
+    var withImg=eventsFor(sel).filter(function(e){return e.img||e.photo}).reverse(),pick=withImg[0]||{img:HH.label,photo:HH.photo};
+    $("cal-ph").outerHTML=photoHTML(pick.photo,pick.img).replace('class="ph','id="cal-ph" class="ph');
   }
   $("cal-grid").addEventListener("click",function(e){var b=e.target.closest(".day:not(.out)");if(!b)return;sel=new Date(view.y,view.m,+b.dataset.d);renderCal()});
   $("prev").addEventListener("click",function(){view.m--;if(view.m<0){view.m=11;view.y--}renderCal()});
   $("next").addEventListener("click",function(){view.m++;if(view.m>11){view.m=0;view.y++}renderCal()});
+  function setCalMode(m){
+    CAL_MODE=m;if(m==="regular"){active.deal=true;var fd=document.querySelector('#filters [data-type="deal"]');if(fd)fd.setAttribute("aria-pressed","true")}
+    [].forEach.call(document.querySelectorAll("#cal-mode button"),function(b){b.setAttribute("aria-pressed",b.dataset.mode===m)});
+    $("filters").hidden=m!=="games";
+    if(m==="games"){loadGameMonth(view.y,view.m);if(sel.getMonth()!==view.m||sel.getFullYear()!==view.y)loadGameMonth(sel.getFullYear(),sel.getMonth())}
+    renderCal();
+  }
+  $("cal-mode").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setCalMode(b.dataset.mode)});
   $("filters").addEventListener("click",function(e){var b=e.target.closest(".filter");if(!b)return;var t=b.dataset.type;active[t]=!active[t];b.setAttribute("aria-pressed",active[t]);renderCal()});
 
   /* ---------- Hours table ---------- */
   function renderHours(){
     var order=[1,2,3,4,5,6,0],rows=[];
     order.forEach(function(d){var r=rows[rows.length-1];if(r&&HOURS[r[r.length-1]]+""===HOURS[d]+"")r.push(d);else rows.push([d])});
-    $("hours").innerHTML=rows.map(function(r){var now=r.indexOf(NOW.dow)>=0,a=r[0],b=r[r.length-1];return '<tr'+(now?' class="now"':'')+'><td>'+SHORT[a]+(r.length>1?'–'+SHORT[b]:'')+'</td><td>'+fmtH(HOURS[a][0])+' – '+fmtH(HOURS[a][1])+'</td></tr>'}).join("");
+    $("hours").innerHTML=rows.map(function(r){var now=r.indexOf(NOW.dow)>=0,a=r[0],b=r[r.length-1];return '<tr'+(now?' class="now"':'')+'><td>'+SHORT[a]+(r.length>1?'–'+SHORT[b]:'')+'</td><td>'+(HOURS[a][1]>HOURS[a][0]?fmtH(HOURS[a][0])+' – '+fmtH(HOURS[a][1]):esc(T("Closed")))+'</td></tr>'}).join("");
   }
 
   /* ---------- Nav ---------- */
   var burger=$("burger"),mnav=$("mnav");
-  function setNav(open){burger.setAttribute("aria-expanded",open);burger.setAttribute("aria-label",open?"Close menu":"Open menu");mnav.hidden=!open}
+  function setNav(open){burger.setAttribute("aria-expanded",open);burger.setAttribute("aria-label",open?T("Close menu"):T("Open menu"));mnav.hidden=!open}
   burger.addEventListener("click",function(){setNav(mnav.hidden)});
   mnav.addEventListener("click",function(e){if(e.target.closest("a"))setNav(false)});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mnav.hidden){setNav(false);burger.focus()}});
   window.addEventListener("resize",function(){if(window.innerWidth>860)setNav(false)});
 
   /* ---------- Ticker ---------- */
+  /* ---------- Live scores for the ticker (ESPN public feed, same as schedule.html) ---------- */
+  var SCORES=[];
+  function loadScores(){
+    var p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    var day=p.year+p.month+p.day;
+    var L=[["NFL","football/nfl"],["NBA","basketball/nba"],["MLB","baseball/mlb"]];
+    Promise.all(L.map(function(l){
+      return fetch("https://site.api.espn.com/apis/site/v2/sports/"+l[1]+"/scoreboard?dates="+day).then(function(r){return r.ok?r.json():{events:[]}}).then(function(j){
+        return (j.events||[]).map(function(ev){
+          var c=(ev.competitions||[])[0]||{},st=(ev.status||{}).type||{};
+          var tm=(c.competitors||[]).slice().sort(function(a){return a.homeAway==="away"?-1:1});
+          if(tm.length!==2)return null;
+          var tv=((c.broadcasts||[])[0]||{}).names||[];
+          var ab=function(x){return esc((x.team||{}).abbreviation||(x.team||{}).shortDisplayName||"")};
+          var sc=function(x){var t=ab(x)+" "+esc(x.score);return x.winner?"<b>"+t+"</b>":t};
+          if(st.state==="in")return {o:0,t:+new Date(ev.date),l:l[0]+" Live",live:true,h:sc(tm[0])+" – "+sc(tm[1])+" · "+esc(st.shortDetail||"")};
+          if(st.state==="post")return {o:2,t:+new Date(ev.date),l:l[0]+" Final",h:sc(tm[0])+" – "+sc(tm[1])};
+          return {o:1,t:+new Date(ev.date),l:l[0]+" "+new Date(ev.date).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"}),h:ab(tm[0])+" @ "+ab(tm[1])+(tv.length?" · "+esc(tv[0]):"")};
+        }).filter(Boolean);
+      }).catch(function(){return []});
+    })).then(function(all){
+      // Live games first, then upcoming, then finals; at most 10 so the ticker stays readable
+      SCORES=[].concat.apply([],all).sort(function(a,b){return a.o-b.o||a.t-b.t}).slice(0,10);
+      renderTicker();
+    });
+  }
+
   function renderTicker(){
-    var hrs=HOURS[NOW.dow],open=NOW.h>=hrs[0]&&NOW.h<hrs[1],hhNow=open&&NOW.dow>=1&&NOW.dow<=5&&NOW.h>=14&&NOW.h<18;
-    var sp=SPECIALS[NOW.dow],items=[{l:"Today",t:"<b>"+esc(sp.price)+"</b> "+esc(sp.t)}];
-    if(hhNow)items.push({l:"Live now",live:true,t:"Happy Hour until 6 PM"});
-    else items.push({l:"Happy Hour",t:NOW.dow>=1&&NOW.dow<=5?"Today 2–6 PM":"Mon–Fri 2–6 PM"});
+    var hrs=HOURS[NOW.dow],open=hrs[1]>hrs[0]&&NOW.h>=hrs[0]&&NOW.h<hrs[1],hhNow=open&&HH.start!=null&&NOW.h>=HH.start&&NOW.h<HH.end;
+    var nd=nextSpecialDay(),items=[];
+    if(nd!=null){var sp=SPECIALS[nd];items.push({l:nd===NOW.dow?esc(T("Today")):SHORT[nd],t:"<b>"+esc(sp.price)+"</b> "+esc(sp.t)})}
+    if(HH.start!=null){if(hhNow)items.push({l:esc(T("Live now")),live:true,t:esc(T("Happy Hour until {time}",{time:fmtH(HH.end)}))});
+    else items.push({l:esc(T("Happy Hour")),t:esc(T("Today {time}",{time:$("hh-t").textContent}))})}
+    SCORES.forEach(function(g){items.push({l:g.l,live:g.live,t:g.h})});
     var one=items.map(function(i){return '<span class="tk"><span class="lbl'+(i.live?' live':'')+'">'+i.l+'</span>'+i.t+'</span>'}).join("");
     // 7 hidden copies so 1–3 short items still fill a desktop screen; track scrolls one copy (1/8) per loop, ~5s per item
-    var tr=$("ticker-track");tr.innerHTML=one+'<span aria-hidden="true" style="display:inline-flex">'+one.repeat(7)+'</span>';
-    tr.style.animationDuration=items.length*5+"s";
+    var tr=$("ticker-track");if(tr.dataset.one===one)return;tr.dataset.one=one;tr.innerHTML=one+'<span aria-hidden="true" style="display:inline-flex">'+one.repeat(7)+'</span>';
+    tr.style.animationDuration=Math.max(items.length,1)*5+"s";
   }
 
   /* ---------- Slogan: words light up one after another, on repeat ---------- */
@@ -897,7 +1003,7 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
       if(mode==="light")root.setAttribute("data-sg","light");else root.removeAttribute("data-sg");
       var light=mode==="light";
       btn.setAttribute("aria-pressed",light);
-      btn.setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");
+      btn.setAttribute("aria-label",light?T("Switch to dark mode"):T("Switch to light mode"));
     }
     apply(store("sg-theme")==="light"?"light":"dark");
     btn.addEventListener("click",function(){var next=root.getAttribute("data-sg")==="light"?"dark":"light";apply(next);store("sg-theme",next)});
@@ -918,8 +1024,21 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     window.addEventListener("resize",update);update();
   })();
 
-  renderSpecialTabs();renderMenu();renderCal();renderHours();renderStatus();renderTicker();initReveal();
-  setInterval(function(){NOW=nowET();renderStatus();renderTicker()},60000);
+  function start(){
+    if(window.SITE)$("theme-btn").setAttribute("aria-label",document.documentElement.getAttribute("data-sg")==="light"?T("Switch to dark mode"):T("Switch to light mode"));
+    renderHappyHour();renderPhotos();renderSpecialTabs();
+    renderFootball();renderEvents();renderMenu();setCalMode(CAL_MODE);renderHours();renderStatus();renderTicker();initReveal();
+    loadScores();
+    setInterval(function(){NOW=nowET();renderStatus();if(!document.hidden)loadScores();else renderTicker()},60000);
+  }
+  // Wait for the menu/specials files and the edited wording, then draw the page
+  Promise.all([loadContent(),window.SITE?SITE.ready:null]).then(start,function(){
+    var m=document.createElement("p");m.className="content-error wrap";
+    var nap=(window.SITE&&SITE.nap)||String;
+    m.innerHTML=esc(T("Our menu and specials didn't load. Please refresh the page, or call"))+' <a href="'+nap("tel:+19419798657")+'">'+esc(nap("941-979-8657"))+'</a>.';
+    document.querySelector("main").prepend(m);
+    start();
+  });
 })();
 </script>
 <style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
