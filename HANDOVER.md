@@ -3,7 +3,7 @@
 **Date:** December 5, 2026
 **Repository:** https://github.com/DIYSEOsupport/Red7 (renamed from `DIYSEOsupport/7`)
 **Working branch:** `website-update-dec-2026`. All work is here, one commit per change, so any change can be undone with `git revert <hash>`.
-**Live branch:** `main`. It hasn't changed and is still the October 27 site (`03b02e7`). Nothing on the working branch is live yet. A pull request from this branch to `main` is open (it replaces the older PR #1, whose changes are all included here). Nothing will be merged until the owner asks.
+**Live branch:** `main`. The December update is live (PR #2 merged Dec 10, 2026; phone menu fix `50f0055`). Local commits `69bd3eb` (name/address/phone) and `83b8d1a` (Playbook, happy hour every day, PDFs) are not pushed yet. Draft PR #3 closed Dec 11.
 
 ---
 
