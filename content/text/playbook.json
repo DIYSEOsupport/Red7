@@ -18,8 +18,8 @@
           "text": "Print on cardstock · Laminate · Post in kitchen and server station"
         },
         {
-          "original": "⚠️ Fill in tonight's avg check goal before each shift · Post in kitchen + server station",
-          "text": "⚠️ Fill in tonight's avg check goal before each shift · Post in kitchen + server station"
+          "original": "Fill in tonight's avg check goal before each shift · Post in kitchen + server station",
+          "text": "Fill in tonight's avg check goal before each shift · Post in kitchen + server station"
         }
       ]
     },
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "name": "Column 1: First Greeting & Drink Upgrade",
+      "name": "Column 1: First Greeting & Drink Upgrade & Handling Pushback",
       "items": [
         {
           "original": "First Greeting",
@@ -80,8 +80,8 @@
           "text": "\"Can I start you off with some waters?\""
         },
         {
-          "original": "💡 Why It Works",
-          "text": "💡 Why It Works"
+          "original": "• Why It Works",
+          "text": "• Why It Works"
         },
         {
           "original": "Water first = low check. Drinks first = bar revenue. Lead with the bar every single time.",
@@ -116,8 +116,8 @@
           "text": "Scotty's Hazy"
         },
         {
-          "original": "on tap — great if you want something craft. Same price range.\"",
-          "text": "on tap — great if you want something craft. Same price range.\""
+          "original": "on tap — great if you want something craft.\"",
+          "text": "on tap — great if you want something craft.\""
         },
         {
           "original": "✓ Margarita Call-Out",
@@ -132,8 +132,8 @@
           "text": "Don Julio"
         },
         {
-          "original": "— not well tequila. You'll taste the difference. $12.\"",
-          "text": "— not well tequila. You'll taste the difference. $12.\""
+          "original": "— not well tequila. You'll taste the difference.\"",
+          "text": "— not well tequila. You'll taste the difference.\""
         },
         {
           "original": "✓ Old Fashioned Call-Out",
@@ -148,8 +148,52 @@
           "text": "Maker's Mark"
         },
         {
-          "original": ". Proper build, no shortcuts. $12.\"",
-          "text": ". Proper build, no shortcuts. $12.\""
+          "original": ". Proper build, no shortcuts.\"",
+          "text": ". Proper build, no shortcuts.\""
+        },
+        {
+          "original": "Handling Pushback",
+          "text": "Handling Pushback"
+        },
+        {
+          "original": "Stay easy, stay warm",
+          "text": "Stay easy, stay warm"
+        },
+        {
+          "original": "Guest says",
+          "text": "Guest says"
+        },
+        {
+          "original": "\"I'm okay for now\"",
+          "text": "\"I'm okay for now\""
+        },
+        {
+          "original": "\"No problem — I'll check back in a bit.\" Return in 10 min.",
+          "text": "\"No problem — I'll check back in a bit.\" Return in 10 min."
+        },
+        {
+          "original": "\"What do you recommend?\"",
+          "text": "\"What do you recommend?\""
+        },
+        {
+          "original": "Have ONE answer ready. Never say \"everything is good.\" Say: \"Honestly the Smash Burger and a Don Julio marg — that's the move.\"",
+          "text": "Have ONE answer ready. Never say \"everything is good.\" Say: \"Honestly the Smash Burger and a Don Julio marg — that's the move.\""
+        },
+        {
+          "original": "\"What's your best deal?\"",
+          "text": "\"What's your best deal?\""
+        },
+        {
+          "original": "\"Happy hour's 2 to 6, every day: $1 off drafts and wells, $3 off buckets. Today's special is",
+          "text": "\"Happy hour's 2 to 6, every day: $1 off drafts and wells, $3 off buckets. Today's special is"
+        },
+        {
+          "original": "[today's special]",
+          "text": "[today's special]"
+        },
+        {
+          "original": ". On game days, during every game: 90¢ wings, $18 appetizer sampler, $10 spinach & artichoke dip, $10 chili cheese fries, $14 and $20 buckets.\"",
+          "text": ". On game days, during every game: 90¢ wings, $18 appetizer sampler, $10 spinach & artichoke dip, $10 chili cheese fries, $14 and $20 buckets.\""
         }
       ]
     },
@@ -353,8 +397,8 @@
           "text": "Most important moment"
         },
         {
-          "original": "⏱ Timing Rule",
-          "text": "⏱ Timing Rule"
+          "original": "• Timing Rule",
+          "text": "• Timing Rule"
         },
         {
           "original": "Offer when glass is",
@@ -383,7 +427,7 @@
       ]
     },
     {
-      "name": "Column 3: Check Drop & Handling Pushback & Quick Reminders",
+      "name": "Column 3: Check Drop & Quick Reminders",
       "items": [
         {
           "original": "Check Drop",
@@ -426,56 +470,24 @@
           "text": ". If you had a good time, a quick review would mean a lot.\""
         },
         {
-          "original": "Handling Pushback",
-          "text": "Handling Pushback"
-        },
-        {
-          "original": "Stay easy, stay warm",
-          "text": "Stay easy, stay warm"
-        },
-        {
-          "original": "\"I'm okay for now\"",
-          "text": "\"I'm okay for now\""
-        },
-        {
-          "original": "\"No problem — I'll check back in a bit.\" Return in 10 min.",
-          "text": "\"No problem — I'll check back in a bit.\" Return in 10 min."
-        },
-        {
-          "original": "\"What do you recommend?\"",
-          "text": "\"What do you recommend?\""
-        },
-        {
-          "original": "Have ONE answer ready. Never say \"everything is good.\" Say: \"Honestly the Smash Burger and a Don Julio marg — that's the move.\"",
-          "text": "Have ONE answer ready. Never say \"everything is good.\" Say: \"Honestly the Smash Burger and a Don Julio marg — that's the move.\""
-        },
-        {
-          "original": "\"What's your best deal?\"",
-          "text": "\"What's your best deal?\""
-        },
-        {
-          "original": "\"Happy hour every day 2–6 — $1 off drafts and wells, $3 off buckets. Tue–Thu we've got $9.99 specials, and during every game: 90¢ wings.\"",
-          "text": "\"Happy hour every day 2–6 — $1 off drafts and wells, $3 off buckets. Tue–Thu we've got $9.99 specials, and during every game: 90¢ wings.\""
-        },
-        {
-          "original": "🎯 Tonight's Focus",
-          "text": "🎯 Tonight's Focus"
+          "original": "★ Tonight's Focus",
+          "text": "★ Tonight's Focus"
         },
         {
           "original": "Every extra drink per table =",
           "text": "Every extra drink per table ="
         },
         {
-          "original": "+$10 avg check.",
-          "text": "+$10 avg check."
+          "original": "+$5–12 avg check.",
+          "text": "+$5–12 avg check."
         },
         {
           "original": "Over a full shift at 12 tables =",
           "text": "Over a full shift at 12 tables ="
         },
         {
-          "original": "+$120 in revenue.",
-          "text": "+$120 in revenue."
+          "original": "+$60–144 in revenue.",
+          "text": "+$60–144 in revenue."
         },
         {
           "original": "Over 90 days =",
@@ -498,8 +510,8 @@
           "text": "Daily checklist"
         },
         {
-          "original": "→ Mention happy hour (daily 2–6) early to every table",
-          "text": "→ Mention happy hour (daily 2–6) early to every table"
+          "original": "→ Mention happy hour (daily 2–6 PM) early to every table",
+          "text": "→ Mention happy hour (daily 2–6 PM) early to every table"
         },
         {
           "original": "→ Game on? Push Game Day Specials (90¢ wings, buckets)",
@@ -568,32 +580,32 @@
           "text": "$35"
         },
         {
-          "original": "Off-peak target",
-          "text": "Off-peak target"
+          "original": "Off-peak check goal",
+          "text": "Off-peak check goal"
         },
         {
           "original": "$42",
           "text": "$42"
         },
         {
-          "original": "Weekday target",
-          "text": "Weekday target"
+          "original": "Weekday check goal",
+          "text": "Weekday check goal"
         },
         {
           "original": "$52",
           "text": "$52"
         },
         {
-          "original": "Game day target",
-          "text": "Game day target"
+          "original": "Game day check goal",
+          "text": "Game day check goal"
         },
         {
           "original": "40%+",
           "text": "40%+"
         },
         {
-          "original": "Bar vs food ratio",
-          "text": "Bar vs food ratio"
+          "original": "Drink sales goal",
+          "text": "Drink sales goal"
         },
         {
           "original": "10",

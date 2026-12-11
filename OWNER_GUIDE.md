@@ -86,7 +86,7 @@ Your web person will do most of this with you on delivery day. It takes about 15
 
 1. In Netlify, click **Add new project** (it may say **Add new site**), then **Import an existing project**.
 2. Choose **GitHub**, and allow Netlify to see your website project.
-3. Pick the Seven Grill website project from the list.
+3. Pick the Seven GRILL Sports Bar website project from the list.
 4. Fill in the settings:
    - **Branch to deploy:** `main`
    - **Build command:** leave it **empty**
@@ -106,7 +106,7 @@ This lets you and your managers sign in at `/admin` with a GitHub account. Your 
 
 1. Signed in to GitHub, tap your profile picture, then **Settings**, then **Developer settings** (at the bottom), then **OAuth Apps**, then **New OAuth App**.
 2. Fill in:
-   - **Application name:** `Seven Grill website editor`
+   - **Application name:** `Seven GRILL Sports Bar website editor`
    - **Homepage URL:** your site's address, for example `https://sevengrill.netlify.app`
    - **Authorization callback URL:** `https://api.netlify.com/auth/done` (type it exactly)
 3. Tap **Register application**.
@@ -177,7 +177,7 @@ Everything below is done with forms at your website's **`/admin`** page, on a ph
 6. Wait a minute or two, then open the draft's **preview** (the editor shows a preview link once it's ready). This is a private copy of the whole site with your change in it.
 7. If it looks right, tap **Publish**. The live site updates in about a minute. If it doesn't look right, keep editing and save again, or delete the draft.
 
-> **The safety net.** Nothing reaches the live site until you press **Publish**, and you see it in the preview first. The forms check what you type (a phone number must look like 941-979-8657, a ZIP code must be 5 digits, and so on). Every published change is kept in the history and can be undone in seconds (section 6).
+> **The safety net.** Nothing reaches the live site until you press **Publish**, and you see it in the preview first. The forms check what you type (a phone number must look like 941.979.8657, a ZIP code must be 5 digits, and so on). Every published change is kept in the history and can be undone in seconds (section 6).
 
 ### Opening hours
 
@@ -236,7 +236,7 @@ To go back to the grey box, clear the photo field and save. Photos from a phone 
 
 Open **Business info**, then **Name, address & phone**. Change it **once** here and it updates everywhere: all pages, the tap-to-call buttons, the **Get Directions** links (they search Google Maps for the new address), the footer and the Server Playbook.
 
-- **Phone** must be written like `941-979-8657`.
+- **Phone** must be written like `941.979.8657`.
 - **Unit / suite** can be left empty if the new place doesn't have one.
 - **Business name** changes the name in page titles and text. The logo images stay as they are; ask your web person for new logo files.
 - After a move, also update Google (section 10), Facebook and the PDFs.
@@ -374,15 +374,15 @@ Customers trust **info@Seven.com** more than a Gmail address. **Recommended: Goo
 
 ## 10. Google Business Profile
 
-This is what people see when they search "Seven Grill" or "sports bar near me" on Google and Maps. It matters more than almost anything else for a local bar.
+This is what people see when they search "Seven GRILL Sports Bar" or "sports bar near me" on Google and Maps. It matters more than almost anything else for a local bar.
 
 1. Go to [business.google.com](https://business.google.com) and sign in with the bar's Google account.
-2. Search for **Seven Grill Sports Bar**. If it already exists, **claim** it; otherwise **add** it.
+2. Search for **Seven GRILL Sports Bar**. If it already exists, **claim** it; otherwise **add** it.
 3. **Verify** it. Google may ask for a video of the bar, a phone call, or a postcard.
 4. Fill in **everything**:
    - **Website:** your new domain (or the Netlify address until you have one)
    - **Hours:** exactly the same as on the website
-   - **Phone:** 941-979-8657
+   - **Phone:** 941.979.8657
    - **Menu:** link to your website menu, for example `Seven.com/#menu`
    - **Categories:** "Sports bar" first, then "Bar & grill"
    - **Photos:** food, drinks, the bar, the TVs, the outside sign
